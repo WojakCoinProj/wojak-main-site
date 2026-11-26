@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { SectionHeading, Panel } from "@/components/ui/panel"
 
 const XIcon = () => (
   <svg className="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
@@ -44,7 +45,7 @@ export function CommunitySection() {
       icon: TelegramIcon,
       name: "Telegram",
       description: "Connect with fellow wojaks",
-      link: "https://t.me/Wojak_Portal",
+      link: "https://t.me/wojak_portal",
     },
     {
       icon: TelegramIcon,
@@ -63,20 +64,29 @@ export function CommunitySection() {
   return (
     <section className="w-full">
       <div className="mx-auto px-4 max-w-7xl">
-        <div className="flex flex-col gap-4 text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-balance">Join the Community</h2>
-          <p className="text-lg text-muted-foreground text-pretty">
-            Connect with thousands of wojak enthusiasts and be part of the meme currency revolution.
-          </p>
-        </div>
+        <SectionHeading
+          kicker="Community"
+          title="Join the Community"
+          className="mx-auto mb-4 max-w-3xl"
+        />
+        <p className="mx-auto mb-12 max-w-3xl text-center font-sans text-sm text-muted-foreground text-pretty md:text-base">
+          Connect with thousands of wojak enthusiasts and be part of the meme currency revolution.
+        </p>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto mb-12">
           {socials.map((social, index) => (
-            <Card key={index} className="border-2 hover:border-primary transition-all hover:scale-105">
+            <Card
+              key={index}
+              className="rounded-sm border border-border bg-card/40 transition-colors hover:border-primary/50 hover:bg-primary/5"
+            >
               <CardContent className="pt-6 flex flex-col gap-4 items-center text-center">
-                <div className="p-4 rounded-full bg-primary text-primary-foreground">{social.icon()}</div>
-                <h3 className="text-lg font-bold">{social.name}</h3>
-                <p className="text-sm text-muted-foreground">{social.description}</p>
+                <div className="text-primary transition-[filter] hover:drop-shadow-[0_0_8px_rgb(var(--brand)/0.7)]">
+                  {social.icon()}
+                </div>
+                <h3 className="font-sans text-lg font-bold">
+                  {social.name}
+                </h3>
+                <p className="font-sans text-sm text-muted-foreground leading-relaxed">{social.description}</p>
                 <Button asChild variant="outline" className="w-full mt-2 bg-transparent">
                   <a href={social.link} target="_blank" rel="noopener noreferrer">
                     Join Now
@@ -87,22 +97,22 @@ export function CommunitySection() {
           ))}
         </div>
 
-        <div className="text-center max-w-2xl mx-auto">
-          <Card className="border-2 border-accent bg-accent/5">
-            <CardContent className="pt-6">
-              <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
-              <p className="text-muted-foreground mb-6">
-                View wallets, join our community, and start sending wojaks today!
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild size="lg" className="gap-2">
-                  <Link href="/wallets">
-                    View wallets
-                  </Link>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+        <div className="max-w-2xl mx-auto">
+          <Panel title="Get started" headerRight="run" emphasis bodyClassName="text-center">
+            <h3 className="mb-4 font-display text-3xl leading-none text-primary">
+              Ready to Get Started?
+            </h3>
+            <p className="mb-6 font-sans text-sm text-muted-foreground leading-relaxed md:text-base">
+              View wallets, join our community, and start sending wojaks today!
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild size="lg" className="gap-2">
+                <Link href="/wallets">
+                  View wallets
+                </Link>
+              </Button>
+            </div>
+          </Panel>
         </div>
       </div>
     </section>

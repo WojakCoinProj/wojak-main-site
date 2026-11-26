@@ -45,3 +45,12 @@ export function faqLd(faqs: { q: string; a: string }[]) {
     })),
   }
 }
+
+/**
+ * Serialises a JSON-LD block for injection into a <script> tag. Escaping `<`
+ * means a value can never close the script element early (`</script>`) and turn
+ * structured data into an injection point, whatever ends up feeding it.
+ */
+export function serializeJsonLd(data: object): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c")
+}

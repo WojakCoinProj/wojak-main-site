@@ -14,13 +14,15 @@ interface DonateModalProps {
 export function DonateModal({ open, onOpenChange }: DonateModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md font-sans">
         <DialogHeader>
-          <DialogTitle>Donate to WojakCoin</DialogTitle>
+          <DialogTitle>
+            <span className="text-accent">$ </span>Donate to WojakCoin
+          </DialogTitle>
           <DialogDescription>Choose how you'd like to support the project</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4 py-4">
-          <div className="rounded-lg border border-border p-4 bg-secondary/50">
+          <div className="rounded-sm border border-border p-4 bg-card/40 transition-colors hover:border-primary/50 hover:bg-primary/5">
             <h3 className="font-semibold mb-2 flex items-center gap-2">
               <Heart className="h-4 w-4 text-primary" />
               Project Donations
@@ -35,7 +37,7 @@ export function DonateModal({ open, onOpenChange }: DonateModalProps) {
               </Link>
             </Button>
           </div>
-          <div className="rounded-lg border border-border p-4 bg-secondary/50">
+          <div className="rounded-sm border border-border p-4 bg-card/40 transition-colors hover:border-primary/50 hover:bg-primary/5">
             <h3 className="font-semibold mb-2 flex items-center gap-2">
               <Heart className="h-4 w-4 text-primary" />
               Developer Donations
@@ -50,7 +52,7 @@ export function DonateModal({ open, onOpenChange }: DonateModalProps) {
               </Link>
             </Button>
           </div>
-          <div className="rounded-lg border border-primary/30 p-4 bg-primary/5">
+          <div className="rounded-sm border border-primary/30 p-4 bg-primary/5">
             <p className="text-xs text-muted-foreground text-center">
               💡 You can also visit the full donation page at{" "}
               <Link

@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   path: "/exchanges",
   title: "Exchanges",
   description:
-    "Where to buy and trade Wojakcoin (WJK): NonKYC (primary), QuTrade, NestEx, and other listings. Find liquidity and pairs for the Wojak meme cryptocurrency.",
+    "Where to buy and trade Wojakcoin (WJK): NonKYC (primary), AnonKYC, QuTrade, NestEx, and other listings. Find liquidity and pairs for the Wojak meme cryptocurrency.",
 })
 
 export default function ExchangesPage() {
@@ -17,7 +17,7 @@ export default function ExchangesPage() {
       <PageStructuredData
         path={"/exchanges"}
         title={"Exchanges"}
-        description={"Where to buy and trade Wojakcoin (WJK): NonKYC (primary), QuTrade, NestEx, and other listings. Find liquidity and pairs for the Wojak meme cryptocurrency."}
+        description={"Where to buy and trade Wojakcoin (WJK): NonKYC (primary), AnonKYC, QuTrade, NestEx, and other listings. Find liquidity and pairs for the Wojak meme cryptocurrency."}
       />
       <Header />
       <div className="pt-24 xl:pt-28">

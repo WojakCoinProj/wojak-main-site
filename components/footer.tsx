@@ -1,113 +1,202 @@
+import Link from "next/link"
+import Image from "next/image"
+
+function FooterHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h3 className="font-display text-sm font-extrabold text-foreground">
+      {children}
+    </h3>
+  )
+}
+
+function FooterLink({
+  href,
+  external,
+  children,
+}: {
+  href: string
+  external?: boolean
+  children: React.ReactNode
+}) {
+  const cls =
+    "group flex items-center gap-2 font-sans text-sm text-muted-foreground transition-colors hover:text-primary"
+  const inner = (
+    <>
+      <span className="">
+        {children}
+      </span>
+    </>
+  )
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {inner}
+    </a>
+  ) : (
+    <Link href={href} className={cls}>
+      {inner}
+    </Link>
+  )
+}
+
 export function Footer() {
   return (
-    <footer className="border-t bg-background">
-      <div className="container px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative border-t border-border bg-muted/30">
+      <div className="mx-auto max-w-7xl px-4 py-12">
+
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-4">
-            <h3 className="text-lg font-bold">{"WojakCoin"}</h3>
-            <p className="text-sm text-muted-foreground">
-              {"A peer to peer meme currency serving the internet community created 2017 revived 2025 ."}
+            <div className="flex items-center gap-2.5">
+              <Image
+                src="/wojak-logo.png"
+                alt="WojakCoin"
+                width={32}
+                height={32}
+                className="rounded-full ring-2 ring-primary/25"
+              />
+              <span className="font-display text-2xl font-extrabold leading-none">
+                <span className="text-foreground">Wojak</span>
+                <span className="text-primary">Coin</span>
+              </span>
+            </div>
+            <p className="font-sans text-sm leading-relaxed text-muted-foreground">
+              A peer-to-peer meme currency serving the internet community.
+              Created 2017, revived 2025.
             </p>
-            <p className="text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">Official site: </span>
-              <a href="https://wojakcoin2017.xyz" className="hover:underline" target="_blank" rel="noopener noreferrer">wojakcoin2017.xyz</a>
+            <p className="font-sans text-xs text-muted-foreground">
+              official:{" "}
+              <a
+                href="https://wojakcoin2017.xyz"
+                className="text-primary hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                wojakcoin2017.xyz
+              </a>
               {" · "}
-              <a href="https://wojakcoin.cash" className="hover:underline" target="_blank" rel="noopener noreferrer">wojakcoin.cash</a>
+              <a
+                href="https://wojakcoin.cash"
+                className="text-primary hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                wojakcoin.cash
+              </a>
             </p>
-            <p className="text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">Contact: </span>
-              <a href="mailto:wojakcoin2017@gmail.com" className="hover:underline">wojakcoin2017@gmail.com</a>
+            <p className="font-sans text-xs text-muted-foreground">
+              contact:{" "}
+              <a
+                href="mailto:wojakcoin2017@gmail.com"
+                className="text-primary hover:underline"
+              >
+                wojakcoin2017@gmail.com
+              </a>
             </p>
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className="text-lg font-bold">{"Resources"}</h3>
-            <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+            <FooterHeading>Resources</FooterHeading>
+            <ul className="flex flex-col gap-2.5">
               <li>
-                <a href="/whitepaper" className="hover:text-foreground transition-colors">
-                  {"Whitepaper"}
-                </a>
+                <FooterLink href="/whitepaper">Whitepaper</FooterLink>
               </li>
               <li>
-                <a
+                <FooterLink href="/proof-of-work">Proof of Work</FooterLink>
+              </li>
+              <li>
+                <FooterLink
                   href="https://bitcointalk.org/index.php?topic=2089941"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors"
+                  external
                 >
-                  {"Original Announcement (2017)"}
-                </a>
+                  announcement_2017
+                </FooterLink>
               </li>
               <li>
-                <a
+                <FooterLink
                   href="https://bitcointalk.org/index.php?topic=5567071.msg66117858#msg66117858"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors"
+                  external
                 >
-                  {"Revival Announcement (2025)"}
-                </a>
+                  revival_2025
+                </FooterLink>
               </li>
               <li>
-                <a
+                <FooterLink
                   href="https://miningpoolstats.stream/wojakcoin"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors"
+                  external
                 >
-                  {"Pool Statistics"}
-                </a>
+                  pool_stats
+                </FooterLink>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground transition-colors">
-                  {"Mining Guide"}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <h3 className="text-lg font-bold">{"Community"}</h3>
-            <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
-              <li>
-                <a href="https://x.com/wojakcoin2017" className="hover:text-foreground transition-colors">
-                  {" "}
-                  {/* Added official X profile link */}
-                  {"X"}
-                </a>
+                <FooterLink href="/pools">Mining guide</FooterLink>
               </li>
               <li>
-                <a href="https://t.me/Wojak_Portal" className="hover:text-foreground transition-colors">
-                  {"Telegram"}
-                </a>
+                <FooterLink href="/ordinals">Ordinals</FooterLink>
               </li>
               <li>
-                <a href="https://discord.gg/TKQFCwGDgU" className="hover:text-foreground transition-colors">
-                  {"Discord"}
-                </a>
+                <FooterLink href="https://market.wojakcoin.cash" external>
+                  ordinals_market
+                </FooterLink>
               </li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className="text-lg font-bold">{"Developers"}</h3>
-            <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+            <FooterHeading>Community</FooterHeading>
+            <ul className="flex flex-col gap-2.5">
               <li>
-                <a
+                <FooterLink href="https://x.com/wojakcoin2017" external>
+                  x_twitter
+                </FooterLink>
+              </li>
+              <li>
+                <FooterLink href="https://t.me/wojak_portal" external>
+                  telegram
+                </FooterLink>
+              </li>
+              <li>
+                <FooterLink href="https://discord.gg/TKQFCwGDgU" external>
+                  discord
+                </FooterLink>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <FooterHeading>Developers</FooterHeading>
+            <ul className="flex flex-col gap-2.5">
+              <li>
+                <FooterLink
                   href="https://github.com/WojakCoinProj/wojakcore"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors"
+                  external
                 >
-                  {"GitHub"}
-                </a>
+                  github
+                </FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/run-a-node">Run a node</FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/specs">Specs</FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/governance">Governance vote</FooterLink>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
-          <p>{"© 2017-2025 WojakCoin. Built with ❤️ by the wojak community."}</p>
+        <div className="mt-12 border-t border-border/60 pt-8 text-center">
+          <p className="font-sans text-sm text-muted-foreground">
+            © 2017–2025 WojakCoin —
+            built with{" "}
+            <span className="text-destructive" aria-hidden>
+              {"<3"}
+            </span>{" "}
+            by the wojak community{" "}
+            <span className="text-accent" aria-hidden>
+              ▲
+            </span>
+          </p>
         </div>
       </div>
     </footer>

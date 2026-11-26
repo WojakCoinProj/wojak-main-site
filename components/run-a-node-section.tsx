@@ -1,9 +1,11 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ExternalLink, Download, Settings, Play, RefreshCw, Server, Terminal } from "lucide-react"
+import { SectionHeading, Panel } from "@/components/ui/panel"
 
 const RELEASES_URL = "https://github.com/WojakCoinProj/wojakcore/releases/latest"
+const RELEASE_TAG_URL = "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.3.0"
 const SOURCE_URL = "https://github.com/WojakCoinProj/wojakcore"
+const CORE_VERSION = "1.21.3.0"
 
 const params = [
   { label: "Algorithm", value: "SHA-256 (PoW)" },
@@ -18,7 +20,7 @@ const steps = [
   {
     icon: Download,
     title: "1. Download WojakCore",
-    body: "Grab the latest WojakCore release for your OS — Linux (x86_64 or ARM64), Windows, or macOS. The archive contains the node daemon (wojakcoind), the CLI (wojakcoin-cli), and the desktop wallet (wojakcoin-qt).",
+    body: `Grab the latest WojakCore release (${CORE_VERSION}) for your OS — Linux (x86_64 or ARM64), Windows, or macOS. Each archive contains the node daemon (wojakcoind), the CLI (wojakcoin-cli), and the desktop wallet (wojakcoin-qt); on macOS the Qt wallet ships as a separate .app download.`,
     link: { label: "WojakCore releases on GitHub", url: RELEASES_URL },
   },
   {
@@ -42,66 +44,86 @@ export function RunANodeSection() {
   return (
     <section className="w-full">
       <div className="mx-auto px-4 max-w-7xl">
-        <div className="flex flex-col gap-4 text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-balance">Run a WojakCoin Node</h2>
-          <p className="text-lg md:text-xl text-muted-foreground text-pretty">
-            Running a full WojakCore node validates the WojakCoin blockchain yourself, strengthens
-            the network, and lets you use your own wallet and RPC without trusting a third party.
-          </p>
-        </div>
+        <SectionHeading
+          kicker="Run a node"
+          title="Run a WojakCoin Node"
+          className="mx-auto mb-4 max-w-3xl"
+        />
+        <p className="mx-auto mb-16 max-w-3xl text-center font-sans text-sm leading-relaxed text-muted-foreground text-pretty md:text-base">
+          Running a full WojakCore node validates the WojakCoin blockchain yourself, strengthens
+          the network, and lets you use your own wallet and RPC without trusting a third party.
+        </p>
 
         <div className="max-w-4xl mx-auto space-y-6 mb-12">
+          <Panel title="Miners & node operators — update required" headerRight="1.21.3.0" emphasis bodyClassName="space-y-3">
+            <p className="font-sans text-sm leading-relaxed text-muted-foreground">
+              Upgrade to <span className="font-semibold text-primary">WojakCore {CORE_VERSION}</span>{" "}
+              before mainnet height <span className="font-semibold text-foreground">180,000</span>.
+              Older software will produce invalid or orphaned blocks after the activation heights.
+              Mining pools should use <span className="text-foreground">getblocktemplate</span> (no{" "}
+              <span className="text-foreground">-mineraddress</span>) and read the{" "}
+              <span className="text-foreground">foundation</span> array for non-miner coinbase outputs.
+            </p>
+            <ul className="list-disc space-y-1 pl-5 font-sans text-sm leading-relaxed text-muted-foreground">
+              <li>
+                <span className="text-foreground">180,000</span> — dev fund split 90/8/2 (miner / LP pool / dev vault)
+              </li>
+              <li>
+                <span className="text-foreground">190,000</span> — 15-minute max future block time (time-warp mitigation)
+              </li>
+            </ul>
+            <a
+              href={RELEASE_TAG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-primary"
+            >
+              Download WojakCore {CORE_VERSION}
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </Panel>
+
           {/* Steps */}
-          <Card className="border-2">
-            <CardHeader className="bg-secondary/50">
-              <CardTitle className="text-2xl">Getting started</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <ol className="space-y-6">
-                {steps.map((step, index) => {
-                  const Icon = step.icon
-                  return (
-                    <li key={index} className="flex gap-4">
-                      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-semibold mb-1">{step.title}</h4>
-                        <p className="text-sm text-muted-foreground">{step.body}</p>
-                        {step.link && (
-                          <a
-                            href={step.link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-primary hover:underline"
-                          >
-                            {step.link.label}
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    </li>
-                  )
-                })}
-              </ol>
-            </CardContent>
-          </Card>
+          <Panel title="Getting started" headerRight="steps" bodyClassName="p-0 sm:p-0">
+            <ol className="space-y-6 p-4 sm:p-5">
+              {steps.map((step, index) => {
+                const Icon = step.icon
+                return (
+                  <li key={index} className="flex gap-4">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-sm border border-primary/30 bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="mb-1 font-sans font-semibold text-primary">
+                        {step.title}
+                      </h4>
+                      <p className="font-sans text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                      {step.link && (
+                        <a
+                          href={step.link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1.5 font-sans text-sm font-medium text-primary"
+                        >
+                          {step.link.label}
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                )
+              })}
+            </ol>
+          </Panel>
 
           {/* Example config */}
-          <Card className="border-2">
-            <CardHeader className="bg-secondary/50">
-              <div className="flex items-center gap-2">
-                <Settings className="h-5 w-5 text-primary" />
-                <CardTitle className="text-xl">Example wojakcoin.conf</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <p className="text-sm text-muted-foreground mb-3">
-                Place this in <span className="font-mono">~/.wojakcoin/wojakcoin.conf</span> (create
-                the folder if it doesn&apos;t exist):
-              </p>
-              <pre className="overflow-x-auto rounded-lg border bg-muted/50 p-4 text-sm leading-relaxed">
-                <code>{`server=1
+          <Panel title="wojakcoin.conf" headerRight="config" bodyClassName="space-y-3">
+            <p className="font-sans text-sm leading-relaxed text-muted-foreground">
+              Place this in <span className="font-sans text-foreground">~/.wojakcoin/wojakcoin.conf</span> (create
+              the folder if it doesn&apos;t exist):
+            </p>
+            <pre className="overflow-x-auto rounded-sm border border-border bg-background/50 p-4 font-mono text-sm leading-relaxed text-foreground">
+              <code>{`server=1
 daemon=1
 txindex=1
 rpcuser=wojak
@@ -109,64 +131,56 @@ rpcpassword=CHANGE_ME_to_a_long_random_value
 rpcport=20760
 # P2P listening port (default)
 # port=20759`}</code>
-              </pre>
-            </CardContent>
-          </Card>
+            </pre>
+          </Panel>
 
           {/* Useful commands */}
-          <Card className="border-2">
-            <CardHeader className="bg-secondary/50">
-              <div className="flex items-center gap-2">
-                <Terminal className="h-5 w-5 text-primary" />
-                <CardTitle className="text-xl">Useful commands</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <pre className="overflow-x-auto rounded-lg border bg-muted/50 p-4 text-sm leading-relaxed">
-                <code>{`# Start the node (headless)
-wojakcoind -daemon
-
-# Check sync progress and chain state
-wojakcoin-cli getblockchaininfo
-
-# See connected peers
-wojakcoin-cli getpeerinfo
-
-# Create / check a wallet address
-wojakcoin-cli getnewaddress
-wojakcoin-cli getbalance
-
-# Stop the node cleanly
-wojakcoin-cli stop`}</code>
-              </pre>
-            </CardContent>
-          </Card>
+          <Panel title="Useful commands" headerRight="shell" emphasis bodyClassName="space-y-2">
+            <p className="font-sans text-sm">
+              <span className="text-foreground">wojakcoind -daemon</span>
+              <span className="ml-2 text-muted-foreground"># start the node (headless)</span>
+            </p>
+            <p className="font-sans text-sm">
+              <span className="text-foreground">wojakcoin-cli getblockchaininfo</span>
+              <span className="ml-2 text-muted-foreground"># check sync progress and chain state</span>
+            </p>
+            <p className="font-sans text-sm">
+              <span className="text-foreground">wojakcoin-cli getpeerinfo</span>
+              <span className="ml-2 text-muted-foreground"># see connected peers</span>
+            </p>
+            <p className="font-sans text-sm">
+              <span className="text-foreground">wojakcoin-cli getnewaddress</span>
+              <span className="ml-2 text-muted-foreground"># create / check a wallet address</span>
+            </p>
+            <p className="font-sans text-sm">
+              <span className="text-foreground">wojakcoin-cli getbalance</span>
+            </p>
+            <p className="font-sans text-sm">
+              <span className="text-foreground">wojakcoin-cli stop</span>
+              <span className="ml-2 text-muted-foreground"># stop the node cleanly</span>
+            </p>
+          </Panel>
 
           {/* Network parameters */}
-          <Card className="border-2">
-            <CardHeader className="bg-secondary/50">
-              <div className="flex items-center gap-2">
-                <Server className="h-5 w-5 text-primary" />
-                <CardTitle className="text-xl">Network parameters</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <dl className="grid gap-4 sm:grid-cols-2">
-                {params.map((p, index) => (
-                  <div key={index} className="flex flex-col rounded-lg border bg-muted/40 px-4 py-3">
-                    <dt className="text-xs text-muted-foreground">{p.label}</dt>
-                    <dd className="font-mono font-semibold text-sm break-all">{p.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="text-xs text-muted-foreground mt-4">
-                To allow inbound connections, forward TCP port <span className="font-mono">20759</span>{" "}
-                to your machine. Keep your <span className="font-mono">rpcuser</span>/
-                <span className="font-mono">rpcpassword</span> private and never expose the RPC port to
-                the public internet.
-              </p>
-            </CardContent>
-          </Card>
+          <Panel title="Network parameters" headerRight="params" bodyClassName="space-y-4">
+            <dl className="grid gap-4 sm:grid-cols-2">
+              {params.map((p, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col rounded-sm border border-border bg-background/50 px-4 py-3 transition-colors hover:border-primary/50"
+                >
+                  <dt className="text-xs font-bold text-muted-foreground">{p.label}</dt>
+                  <dd className="break-all font-mono text-sm font-semibold text-primary">{p.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="font-sans text-xs leading-relaxed text-muted-foreground">
+              To allow inbound connections, forward TCP port <span className="text-foreground">20759</span>{" "}
+              to your machine. Keep your <span className="text-foreground">rpcuser</span>/
+              <span className="text-foreground">rpcpassword</span> private and never expose the RPC port to
+              the public internet.
+            </p>
+          </Panel>
 
           {/* CTAs */}
           <div className="grid gap-4 sm:grid-cols-2">

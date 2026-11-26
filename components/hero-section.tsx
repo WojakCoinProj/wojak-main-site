@@ -13,15 +13,25 @@ export function HeroSection() {
   const [buyNowModalOpen, setBuyNowModalOpen] = useState(false)
 
   return (
-    <section className="relative flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-background to-secondary/10 pt-32 pb-12">
-      <div className="absolute inset-0 bg-[url('/abstract-grid.png')] bg-repeat opacity-5" />
+    <section className="relative overflow-hidden pt-10 pb-16 md:pt-14">
+      {/* soft brand bloom behind the coin */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/15 blur-[120px]"
+      />
 
-      <div className="container relative z-10 px-4">
-        <div className="flex flex-col items-center gap-8">
-          {/* Wojak Logo */}
-          <div className="relative w-48 h-48 md:w-64 md:h-64">
-            <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse" />
-            <div className="relative rounded-full shadow-2xl">
+      <div className="container relative z-10 mx-auto max-w-5xl px-4">
+        <div className="flex flex-col items-center gap-7 text-center">
+          {/* kicker */}
+          <div className="chip">
+            <span className="inline-block h-2 w-2 rounded-full bg-primary" />
+            <span>Created 2017 · Revived 2025</span>
+          </div>
+
+          {/* Wojak coin */}
+          <div className="relative h-40 w-40 md:h-52 md:w-52">
+            <div className="absolute inset-0 animate-pulse rounded-full bg-primary/25 blur-3xl" />
+            <div className="relative rounded-full ring-4 ring-primary/20 shadow-[0_12px_40px_-8px_rgb(var(--brand)/0.5)]">
               <Image
                 src="/wojak-logo.png"
                 alt="WojakCoin (WJK) — Wojak coin and Wojakcoin 2017 official logo"
@@ -33,60 +43,32 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Title and Badge */}
-          <div className="flex flex-col items-center gap-4 text-center">
-            <div className="inline-flex items-center gap-2 text-sm font-mono text-accent">
-              <span className="inline-block h-2 w-2 rounded-full bg-accent animate-pulse" />
-              <span>{"Created 2017 • Revived 2025"}</span>
-            </div>
+          {/* Title */}
+          <h1 className="font-display text-7xl leading-[0.82] tracking-wide md:text-8xl lg:text-9xl">
+            <span className="text-foreground">Wojak</span>
+            <span className="text-primary">Coin</span>
+          </h1>
 
-            <h1 className="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl text-balance">
-              <span className="text-foreground">{"Wojak"}</span>
-              <span className="text-primary">{"Coin"}</span>
-            </h1>
+          <p className="max-w-2xl font-sans text-base text-muted-foreground text-pretty md:text-lg">
+            {"A peer-to-peer meme currency serving the internet community — created 2017, revived 2025."}
+          </p>
 
-            <p className="text-lg md:text-xl text-muted-foreground text-pretty max-w-2xl">
-              {"A peer to peer meme currency serving the internet community, created 2017 and revived 2025."}
-            </p>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg gap-2" onClick={() => setBuyNowModalOpen(true)}>
+          {/* Actions */}
+          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <Button size="lg" className="gap-2" onClick={() => setBuyNowModalOpen(true)}>
               {"Buy Now"}
               <ArrowRight className="h-5 w-5" />
             </Button>
-            <Button size="lg" variant="outline" className="text-lg gap-2 bg-transparent" asChild>
+            <Button size="lg" variant="outline" className="gap-2" asChild>
               <Link href="/wallets">
                 <Download className="h-5 w-5" />
                 {"View wallets"}
               </Link>
             </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-lg gap-2 bg-transparent"
-              onClick={() => setExplorerModalOpen(true)}
-            >
+            <Button size="lg" variant="outline" className="gap-2" onClick={() => setExplorerModalOpen(true)}>
               <Search className="h-5 w-5" />
               {"Explorer"}
             </Button>
-          </div>
-
-          {/* Quick Stats */}
-          <div className="flex flex-wrap gap-8 justify-center text-sm mt-4">
-            <div className="flex flex-col gap-1 items-center">
-              <span className="text-3xl font-bold text-primary font-mono">{"SHA-256"}</span>
-              <span className="text-muted-foreground">{"Algorithm"}</span>
-            </div>
-            <div className="flex flex-col gap-1 items-center">
-              <span className="text-3xl font-bold text-primary font-mono">{"44M"}</span>
-              <span className="text-muted-foreground">{"Total Supply"}</span>
-            </div>
-            <div className="flex flex-col gap-1 items-center">
-              <span className="text-3xl font-bold text-primary font-mono">{"2min"}</span>
-              <span className="text-muted-foreground">{"Block Time"}</span>
-            </div>
           </div>
         </div>
       </div>

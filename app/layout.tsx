@@ -1,11 +1,29 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Baloo_2, JetBrains_Mono, Nunito } from "next/font/google"
 import "./globals.css"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
+import { serializeJsonLd } from "@/lib/structured-data"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+/* Chunky rounded display face for headlines — the playful half of the brand. */
+const baloo = Baloo_2({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-baloo",
+  display: "swap",
+})
+/* Warm, highly legible body face. */
+const nunito = Nunito({
+  subsets: ["latin"],
+  variable: "--font-nunito",
+  display: "swap",
+})
+/* Kept for genuine code: config files, CLI commands, addresses and hashes. */
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+})
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 
@@ -108,7 +126,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b14",
+  themeColor: "#0a0f0c",
   width: "device-width",
   initialScale: 1,
 }
@@ -155,7 +173,7 @@ export default function RootLayout({
           "https://wojakcoin2017.xyz",
           "https://wojakcoin.cash",
           "https://x.com/wojakcoin2017",
-          "https://t.me/Wojak_Portal",
+          "https://t.me/wojak_portal",
           "https://discord.gg/TKQFCwGDgU",
           "https://github.com/WojakCoinProj/wojakcore",
           "https://explorer.wojakcoin.cash",
@@ -183,11 +201,14 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${nunito.variable} ${baloo.variable} ${jetbrainsMono.variable}`}
+    >
       <body className={`font-sans antialiased`}>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
         {children}
       </body>

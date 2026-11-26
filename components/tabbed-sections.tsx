@@ -6,15 +6,19 @@ import { SpecsSection } from "./specs-section"
 import { SecuritySection } from "./security-section"
 import { LogoSection } from "./logo-section"
 import { MiningPoolsSection } from "./mining-pools-section"
+import { OrdinalsSection } from "./ordinals-section"
 import { CommunitySection } from "./community-section"
 import { DevDonationsSection } from "./dev-donations-section"
+import { GovernanceSection } from "./governance-section"
 
 const tabs = [
   { id: "about", label: "About", component: AboutSection },
   { id: "specs", label: "Specs", component: SpecsSection },
+  { id: "governance", label: "Vote", component: GovernanceSection },
   { id: "security", label: "Security", component: SecuritySection },
   { id: "logo", label: "Logo", component: LogoSection },
   { id: "pools", label: "Mining Pools", component: MiningPoolsSection },
+  { id: "ordinals", label: "Ordinals", component: OrdinalsSection },
   { id: "community", label: "Community", component: CommunitySection },
   { id: "donations", label: "Dev Donations", component: DevDonationsSection },
 ]
@@ -32,12 +36,13 @@ export function TabbedSections() {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-6 py-3 rounded-lg font-semibold transition-all ${
+            className={`inline-flex items-center gap-2 rounded-sm border px-5 py-2.5 font-sans text-sm font-semibold uppercase tracking-wide transition-colors ${
               activeTab === tab.id
-                ? "bg-primary text-primary-foreground shadow-lg scale-105"
-                : "bg-card text-muted-foreground hover:bg-card-foreground/10 hover:text-foreground"
+                ? "border-primary/60 bg-primary/10 text-primary"
+                : "border-border bg-card/40 text-muted-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-foreground"
             }`}
           >
+            <span className={activeTab === tab.id ? "text-primary" : "text-accent"}>▸</span>
             {tab.label}
           </button>
         ))}

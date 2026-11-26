@@ -1,5 +1,10 @@
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { SectionHeading, Panel } from "@/components/ui/panel"
+import { BarChart3, ExternalLink } from "lucide-react"
+
+const CORE_RELEASE_URL = "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.3.0"
+const CORE_VERSION = "1.21.3.0"
 
 const pools = [
   {
@@ -36,19 +41,49 @@ export function MiningPoolsSection() {
   return (
     <section className="w-full">
       <div className="mx-auto px-4 max-w-7xl">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Mining Pools</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Start mining WojakCoin with community pools. Join a pool to combine your mining power and earn rewards
-            together.
-          </p>
+        <SectionHeading
+          kicker="Mining"
+          title="Mining Pools"
+          className="mb-4"
+        />
+        <p className="mx-auto mb-12 max-w-2xl text-center font-sans text-sm leading-relaxed text-muted-foreground md:text-base">
+          Start mining WojakCoin with community pools. Join a pool to combine your mining power and earn rewards
+          together.
+        </p>
+
+        <div className="mx-auto mb-10 max-w-3xl">
+          <Panel title="Pool operators & miners — update before 180,000" headerRight={CORE_VERSION} emphasis bodyClassName="space-y-3">
+            <p className="font-sans text-sm leading-relaxed text-muted-foreground">
+              Run <span className="font-semibold text-primary">WojakCore {CORE_VERSION}</span> (or later)
+              on every mining node before height{" "}
+              <span className="font-semibold text-foreground">180,000</span>. Older nodes will orphan after the
+              dev-fund activation; the 15-minute future-block limit activates at{" "}
+              <span className="font-semibold text-foreground">190,000</span>. Pools: use{" "}
+              <span className="text-foreground">getblocktemplate</span> without{" "}
+              <span className="text-foreground">-mineraddress</span>; build coinbase from{" "}
+              <span className="text-foreground">coinbasevalue</span> + the{" "}
+              <span className="text-foreground">foundation</span> payees array.
+            </p>
+            <a
+              href={CORE_RELEASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-primary"
+            >
+              Get WojakCore {CORE_VERSION}
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </Panel>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto mb-8">
           {pools.map((pool) => (
-            <Card key={pool.name} className="p-4 border-2 hover:border-primary transition-colors">
+            <Card
+              key={pool.name}
+              className="rounded-sm border border-border bg-card/40 p-4 transition-colors hover:border-primary/50 hover:bg-primary/5"
+            >
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm ring-1 ring-black/5">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-sm bg-foreground/90 p-1.5 ring-1 ring-primary/20">
                   <img
                     src={pool.logo || "/placeholder-logo.png"}
                     alt={`${pool.name} logo`}
@@ -57,8 +92,8 @@ export function MiningPoolsSection() {
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-semibold mb-1">{pool.name}</h3>
-                  <p className="text-sm text-muted-foreground mb-3">{pool.description}</p>
+                  <h3 className="mb-1 font-sans text-lg font-semibold text-primary">{pool.name}</h3>
+                  <p className="mb-3 font-sans text-sm leading-relaxed text-muted-foreground">{pool.description}</p>
                   <Button asChild size="sm" className="w-full">
                     <a href={pool.url} target="_blank" rel="noopener noreferrer">
                       Join Pool
@@ -78,14 +113,7 @@ export function MiningPoolsSection() {
               rel="noopener noreferrer"
               className="flex items-center gap-2"
             >
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                />
-              </svg>
+              <BarChart3 className="h-5 w-5" />
               View Pool Statistics
             </a>
           </Button>

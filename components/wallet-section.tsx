@@ -1,16 +1,17 @@
 "use client"
 
 import Link from "next/link"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ExternalLink, Wallet, Shield, Smartphone, Monitor, BookOpen } from "lucide-react"
+import { SectionHeading, Panel } from "@/components/ui/panel"
 
 const wallets = [
   {
     name: "WojakCore",
-    url: "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.12.1.0",
+    url: "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.3.0",
     description:
-      "Official WojakCoin core wallet and reference implementation (latest release 1.12.1.0). Full node, desktop wallet, and source code on GitHub — Linux (x86_64 and ARM64), Windows, and macOS builds. Bridge capable — move WJK across the WJK ↔ wWojakcoin bridge to Base-ETH.",
+      "Official WojakCoin core wallet and reference implementation (latest release 1.21.3.0). Full node, desktop wallet, and source code on GitHub — Linux (x86_64 and ARM64), Windows, and macOS builds. Bridge capable — move WJK across the WJK ↔ wWojakcoin bridge to Base-ETH.",
     features: [
       "Official core",
       "Full node",
@@ -118,60 +119,67 @@ export function WalletSection() {
   return (
     <section className="w-full">
       <div className="mx-auto px-4 max-w-7xl">
-        <div className="flex flex-col gap-4 text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-balance">Wallets</h2>
-          <p className="text-lg md:text-xl text-muted-foreground text-pretty">
-            Store, send, and receive WojakCoin (WJK) with a supported wallet
-          </p>
-        </div>
+        <SectionHeading
+          kicker="Wallets"
+          title="Wallets"
+          className="mb-4"
+        />
+        <p className="mx-auto mb-16 max-w-3xl text-center font-sans text-sm text-muted-foreground text-pretty md:text-base">
+          Store, send, and receive WojakCoin (WJK) with a supported wallet
+        </p>
 
         <div className="max-w-4xl mx-auto space-y-6 mb-12">
           {wallets.map((wallet, index) => (
-            <Card key={index} className="border-2 hover:border-primary transition-all">
-              <CardHeader className="bg-secondary/50">
-                <div className="flex items-center justify-between">
+            <Card
+              key={index}
+              className="rounded-sm border border-border bg-card/40 transition-colors hover:border-primary/50 hover:bg-primary/5"
+            >
+              <CardContent className="p-5 sm:p-6">
+                <div className="mb-4 flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                    <div className="rounded-sm border border-primary/30 bg-primary/10 p-2 text-primary">
                       <Wallet className="h-6 w-6" />
                     </div>
-                    <CardTitle className="text-2xl">{wallet.name}</CardTitle>
+                    <h3 className="font-sans text-xl font-semibold">
+                      {wallet.name}
+                    </h3>
                   </div>
                   {wallet.official && (
-                    <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded border border-green-500/30">
-                      Official
+                    <span className="rounded-sm border border-primary/40 bg-primary/15 px-2 py-1 font-sans text-xs text-primary">
+                      ▸ Official
                     </span>
                   )}
                 </div>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <p className="text-muted-foreground mb-4">{wallet.description}</p>
+                <p className="mb-4 font-sans text-sm leading-relaxed text-muted-foreground">
+                  {wallet.description}
+                </p>
                 {"privacyUrl" in wallet && wallet.privacyUrl && (
                   <p className="mb-4">
                     <a
                       href={wallet.privacyUrl}
-                      className="text-sm text-primary hover:underline inline-flex items-center gap-1"
+                      className="inline-flex items-center gap-1 font-sans text-sm text-primary"
                     >
                       <Shield className="h-3.5 w-3.5" /> Privacy Policy
                     </a>
                   </p>
                 )}
-                <div className="flex items-center gap-3 mb-4">
+                <div className="mb-4 flex items-center gap-3">
                   {wallet.platforms.includes("web") && (
-                    <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                      <Monitor className="h-4 w-4" /> Web
+                    <span className="flex items-center gap-1.5 font-sans text-sm text-muted-foreground">
+                      <Monitor className="h-4 w-4 text-primary" /> Web
                     </span>
                   )}
                   {wallet.platforms.includes("mobile") && (
-                    <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                      <Smartphone className="h-4 w-4" /> Mobile
+                    <span className="flex items-center gap-1.5 font-sans text-sm text-muted-foreground">
+                      <Smartphone className="h-4 w-4 text-primary" /> Mobile
                     </span>
                   )}
                 </div>
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="mb-4 flex flex-wrap gap-2">
                   {wallet.features.map((feature, idx) => (
                     <span
                       key={idx}
-                      className="text-xs px-2 py-1 rounded bg-muted/50 text-muted-foreground"
+                      className="rounded-sm border border-border bg-muted/40 px-2 py-1 font-sans text-xs text-muted-foreground"
                     >
                       {feature}
                     </span>
@@ -193,7 +201,7 @@ export function WalletSection() {
                 {"docsUrl" in wallet && wallet.docsUrl && (
                   <Link
                     href={wallet.docsUrl}
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                    className="mt-3 inline-flex items-center gap-1.5 font-sans text-sm font-medium text-primary"
                   >
                     <BookOpen className="h-4 w-4" />
                     {"docsLabel" in wallet && wallet.docsLabel ? wallet.docsLabel : "Docs"}
@@ -204,25 +212,30 @@ export function WalletSection() {
           ))}
         </div>
 
-        <Card className="max-w-4xl mx-auto border-2 border-primary/30">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-primary/10 text-primary flex-shrink-0">
-                <Shield className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">Wallet Safety</h3>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Always back up your private key and store it in a safe place. Never share your
-                  private key or wallet password with anyone. Only use wallets from trusted sources.
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  More wallet options will be added as they become available. Check back for updates.
-                </p>
-              </div>
+        <Panel
+          title="Wallet safety"
+          headerRight="readme"
+          className="mx-auto max-w-4xl"
+          bodyClassName="space-y-3"
+        >
+          <div className="flex items-start gap-4">
+            <div className="flex-shrink-0 rounded-sm border border-primary/30 bg-primary/10 p-3 text-primary">
+              <Shield className="h-6 w-6" />
             </div>
-          </CardContent>
-        </Card>
+            <div>
+              <h3 className="mb-2 font-sans text-xl font-bold">
+                Wallet Safety
+              </h3>
+              <p className="mb-3 font-sans text-sm leading-relaxed text-muted-foreground">
+                Always back up your private key and store it in a safe place. Never share your
+                private key or wallet password with anyone. Only use wallets from trusted sources.
+              </p>
+              <p className="font-sans text-sm leading-relaxed text-muted-foreground">
+                More wallet options will be added as they become available. Check back for updates.
+              </p>
+            </div>
+          </div>
+        </Panel>
       </div>
     </section>
   )

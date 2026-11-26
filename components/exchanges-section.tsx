@@ -1,9 +1,9 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ExternalLink, TrendingUp, Shield, Zap } from "lucide-react"
-import Link from "next/link"
+import { SectionHeading, Panel } from "@/components/ui/panel"
 
 export function ExchangesSection() {
   const exchanges = [
@@ -17,6 +17,16 @@ export function ExchangesSection() {
       features: ["WJK/USDT pair", "No KYC", "Primary listing", "nonkyc.io"],
       verified: true,
       primary: true,
+    },
+    {
+      name: "AnonKYC",
+      logo: "/exchanges/anonkyc.png",
+      url: "https://anonkyc.com/trade/WJK_USDT",
+      pair: "WJK/USDT",
+      description:
+        "Trade WJK/USDT on AnonKYC — buy and sell WojakCoin without KYC on anonkyc.com.",
+      features: ["WJK/USDT pair", "No KYC", "Spot trading", "anonkyc.com"],
+      verified: true,
     },
     {
       name: "QuTrade",
@@ -77,21 +87,26 @@ export function ExchangesSection() {
   return (
     <section className="w-full">
       <div className="mx-auto px-4 max-w-7xl">
-        <div className="flex flex-col gap-4 text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-balance">Exchanges</h2>
-          <p className="text-lg md:text-xl text-muted-foreground text-pretty">
-            Trade WojakCoin (WJK) on these supported exchanges
-          </p>
-        </div>
+        <SectionHeading
+          kicker="Where to trade"
+          title="Exchanges"
+          className="mb-4"
+        />
+        <p className="mx-auto mb-16 max-w-3xl text-center font-sans text-sm text-muted-foreground text-pretty md:text-base">
+          Trade WojakCoin (WJK) on these supported exchanges
+        </p>
 
         {/* Exchange Listings */}
         <div className="max-w-4xl mx-auto space-y-6 mb-12">
           {exchanges.map((exchange, index) => (
-            <Card key={index} className="border-2 hover:border-primary transition-all">
-              <CardHeader className="bg-secondary/50">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
+            <Card
+              key={index}
+              className="rounded-sm border border-border bg-card/40 transition-colors hover:border-primary/50 hover:bg-primary/5"
+            >
+              <CardContent className="p-5 sm:p-6">
+                <div className="mb-4 flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm ring-1 ring-black/5">
+                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-sm bg-foreground/90 p-1.5 ring-1 ring-primary/20">
                       <img
                         src={exchange.logo || "/placeholder-logo.png"}
                         alt={`${exchange.name} logo`}
@@ -99,33 +114,35 @@ export function ExchangesSection() {
                         loading="lazy"
                       />
                     </div>
-                    <CardTitle className="text-2xl">{exchange.name}</CardTitle>
+                    <h3 className="font-sans text-xl font-semibold">
+                      {exchange.name}
+                    </h3>
                   </div>
                   <div className="flex items-center gap-2">
                     {"primary" in exchange && exchange.primary && (
-                      <span className="text-xs bg-primary/20 text-primary px-2 py-1 rounded border border-primary/40 font-semibold">
-                        Primary
+                      <span className="rounded-sm border border-accent/40 bg-accent/15 px-2 py-1 font-sans text-xs font-semibold text-accent">
+                        ▸ Primary
                       </span>
                     )}
                     {exchange.verified && (
-                      <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded border border-green-500/30">
-                        Verified
+                      <span className="rounded-sm border border-primary/40 bg-primary/15 px-2 py-1 font-sans text-xs text-primary">
+                        ✓ Verified
                       </span>
                     )}
                   </div>
                 </div>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <p className="text-muted-foreground mb-4">{exchange.description}</p>
-                <div className="flex items-center gap-2 mb-4">
+                <p className="mb-4 font-sans text-sm leading-relaxed text-muted-foreground">
+                  {exchange.description}
+                </p>
+                <div className="mb-4 flex items-center gap-2">
                   <TrendingUp className="h-4 w-4 text-primary" />
-                  <span className="font-mono font-semibold">{exchange.pair}</span>
+                  <span className="font-sans font-semibold text-primary">{exchange.pair}</span>
                 </div>
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="mb-4 flex flex-wrap gap-2">
                   {exchange.features.map((feature, idx) => (
                     <span
                       key={idx}
-                      className="text-xs px-2 py-1 rounded bg-muted/50 text-muted-foreground"
+                      className="rounded-sm border border-border bg-muted/40 px-2 py-1 font-sans text-xs text-muted-foreground"
                     >
                       {feature}
                     </span>
@@ -143,38 +160,43 @@ export function ExchangesSection() {
         </div>
 
         {/* Info Card */}
-        <Card className="max-w-4xl mx-auto border-2 border-primary/30">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-primary/10 text-primary flex-shrink-0">
-                <Shield className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">Trading Safety</h3>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Always verify you're on the official exchange website before trading. Be cautious of phishing sites 
-                  and never share your private keys or wallet passwords with anyone.
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  WojakCoin is continuously being added to new exchanges. Check back regularly for updates on new listings.
-                </p>
-              </div>
+        <Panel
+          title="Trade safely"
+          headerRight="readme"
+          className="mx-auto max-w-4xl"
+          bodyClassName="space-y-3"
+        >
+          <div className="flex items-start gap-4">
+            <div className="flex-shrink-0 rounded-sm border border-primary/30 bg-primary/10 p-3 text-primary">
+              <Shield className="h-6 w-6" />
             </div>
-          </CardContent>
-        </Card>
+            <div>
+              <h3 className="mb-2 font-sans text-xl font-bold">
+                Trading Safety
+              </h3>
+              <p className="mb-3 font-sans text-sm leading-relaxed text-muted-foreground">
+                Always verify you're on the official exchange website before trading. Be cautious of phishing sites
+                and never share your private keys or wallet passwords with anyone.
+              </p>
+              <p className="font-sans text-sm leading-relaxed text-muted-foreground">
+                WojakCoin is continuously being added to new exchanges. Check back regularly for updates on new listings.
+              </p>
+            </div>
+          </div>
+        </Panel>
 
         {/* Coming Soon */}
-        <Card className="max-w-4xl mx-auto border-2 border-yellow-500/30 mt-6">
-          <CardContent className="pt-6 text-center">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Zap className="h-5 w-5 text-yellow-400" />
-              <h3 className="text-lg font-semibold">More Exchanges Coming Soon</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              We're actively working to list WojakCoin on additional exchanges to increase liquidity and accessibility.
-            </p>
-          </CardContent>
-        </Card>
+        <div className="mx-auto mt-6 max-w-4xl rounded-sm border border-accent/40 bg-accent/5 px-5 py-6 text-center transition-colors hover:border-accent/60">
+          <div className="mb-2 flex items-center justify-center gap-2">
+            <Zap className="h-5 w-5 text-accent" />
+            <h3 className="font-sans text-lg font-semibold text-accent">
+              More Exchanges Coming Soon
+            </h3>
+          </div>
+          <p className="font-sans text-sm leading-relaxed text-muted-foreground">
+            We're actively working to list WojakCoin on additional exchanges to increase liquidity and accessibility.
+          </p>
+        </div>
       </div>
     </section>
   )

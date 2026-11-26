@@ -42,7 +42,7 @@ export function Providers({ children }: { children: ReactNode }) {
       config={{
         appearance: {
           theme: 'dark',
-          accentColor: '#22c55e',
+          accentColor: '#2bff88',
           logo: undefined,
         },
         defaultChain: base,

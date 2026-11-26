@@ -13,6 +13,8 @@ import { ExplorerModal } from "./explorer-modal"
 const navigationItems = [
   { href: "/about", label: "About" },
   { href: "/specs", label: "Specs" },
+  { href: "/proof-of-work", label: "Proof of Work" },
+  { href: "/governance", label: "Vote" },
   { href: "/whitepaper", label: "Whitepaper" },
   { href: "/security", label: "Security" },
   { href: "/logo", label: "Logo" },
@@ -20,6 +22,7 @@ const navigationItems = [
   { href: "/bridge", label: "Bridge" },
   { href: "/exchanges", label: "Exchanges" },
   { href: "/pools", label: "Mining Pools" },
+  { href: "/ordinals", label: "Ordinals" },
   { href: "/community", label: "Community" },
   { href: "/games", label: "Games" },
   { href: "/donations", label: "Donations" },
@@ -56,7 +59,7 @@ function HeaderSocialLinks({
         </svg>
       </Link>
       <Link
-        href="https://t.me/Wojak_Portal"
+        href="https://t.me/wojak_portal"
         target="_blank"
         rel="noopener noreferrer"
         className={linkClass}
@@ -98,30 +101,44 @@ export function Header() {
   const [donateModalOpen, setDonateModalOpen] = useState(false)
   const [explorerModalOpen, setExplorerModalOpen] = useState(false)
   const pathname = usePathname()
-  const isHome = pathname === "/"
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 ${
-        isHome ? "bg-background" : "bg-background/80"
-      } backdrop-blur-sm border-b border-border`}
+      className="fixed top-0 left-0 right-0 z-50 border-b border-primary/25 bg-background shadow-[0_2px_16px_-2px_rgb(0_0_0/0.6)]"
     >
+      {/* Slim stat strip */}
+      <div className="hidden md:block border-b border-border/70 bg-primary/5">
+        <div className="mx-auto flex h-7 w-full max-w-7xl items-center justify-between px-4 text-xs font-semibold text-muted-foreground sm:px-6">
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-primary" />
+            Network online
+          </span>
+          <span className="flex items-center gap-5">
+            <span>SHA-256 Proof-of-Work</span>
+            <span className="hidden lg:inline">Core 1.21.3.0</span>
+            <span className="hidden lg:inline">44.2M max supply</span>
+            <span className="hidden lg:inline">0% premine</span>
+          </span>
+        </div>
+      </div>
+
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         {/* Top bar: logo + actions */}
         <div className="flex items-center justify-between gap-4 py-2.5">
           <Link
             href="/"
-            className="flex items-center gap-2.5 hover:opacity-80 transition-opacity shrink-0"
+            className="group flex items-center gap-2.5 transition-opacity hover:opacity-90 shrink-0"
           >
             <Image
               src="/wojak-logo.png"
               alt="WojakCoin"
               width={36}
               height={36}
-              className="rounded-full shrink-0"
+              className="rounded-full shrink-0 ring-2 ring-primary/30"
             />
-            <span className="font-bold text-base sm:text-lg whitespace-nowrap">
-              WojakCoin
+            <span className="whitespace-nowrap font-display text-xl font-extrabold tracking-tight sm:text-2xl">
+              <span className="text-foreground">Wojak</span>
+              <span className="text-primary">Coin</span>
             </span>
           </Link>
 
@@ -175,24 +192,31 @@ export function Header() {
         </div>
       </div>
 
-      {/* Dropdown menu — opens on all screen sizes (header nav collapsed to a Menu button) */}
+      {/* Dropdown menu */}
       {mobileMenuOpen && (
-        <nav className="border-t border-border bg-background/95 backdrop-blur-sm max-h-[min(75vh,calc(100dvh-3.5rem))] overflow-y-auto overscroll-contain">
+        <nav className="border-t border-border bg-background shadow-[0_12px_24px_-8px_rgb(0_0_0/0.15)] max-h-[min(75vh,calc(100dvh-3.5rem))] overflow-y-auto overscroll-contain">
           <div className="mx-auto w-full max-w-7xl px-4 py-4">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1">
-              {navigationItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-3 rounded-lg font-medium hover:bg-accent transition-colors active:bg-accent/80"
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-4">
+              {navigationItems.map((item) => {
+                const active = pathname === item.href
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
+                      active
+                        ? "bg-primary text-primary-foreground"
+                        : "text-foreground hover:bg-primary/10 hover:text-primary"
+                    }`}
+                  >
+                    <span className="truncate">{item.label}</span>
+                  </Link>
+                )
+              })}
             </div>
-            <div className="mt-4 pt-4 border-t border-border flex flex-col gap-3">
-              <span className="w-full text-center text-xs text-muted-foreground font-medium">
+            <div className="mt-4 flex flex-col gap-3 border-t border-border/60 pt-4">
+              <span className="flex w-full items-center justify-center gap-2 text-xs font-semibold text-muted-foreground">
                 Follow WojakCoin
               </span>
               <HeaderSocialLinks variant="menu" />

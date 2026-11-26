@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 import { ArrowLeftRight, ExternalLink, Puzzle, Send, AlertTriangle, Wallet, Clock, ScanLine, BookOpen, TrendingUp, ShieldCheck, Lock, Coins } from "lucide-react"
 import Link from "next/link"
+import { SectionHeading, Panel } from "@/components/ui/panel"
 
 const BRIDGE_PORTAL_URL = "https://wojakcoin-bridge.dedoo.xyz"
 const BRIDGE_GUIDE_URL = "https://wojakcoin-bridge.dedoo.xyz/guide"
@@ -53,47 +55,45 @@ function WWojakPriceCard() {
   const up = change24h !== null && change24h >= 0
 
   return (
-    <Card className="border-2 border-primary/30">
-      <CardContent className="pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="p-3 rounded-xl bg-primary/10 text-primary flex-shrink-0">
-              <TrendingUp className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-sm text-muted-foreground">$wWojakcoin price (Base)</p>
-              {status === "ok" ? (
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-2xl font-bold">
-                    ${priceUsd !== null ? formatPrice(priceUsd) : ""}
-                  </span>
-                  {change24h !== null && (
-                    <span className={`text-sm font-medium ${up ? "text-green-500" : "text-red-500"}`}>
-                      {up ? "▲" : "▼"} {Math.abs(change24h).toFixed(2)}% 24h
-                    </span>
-                  )}
-                </div>
-              ) : status === "loading" ? (
-                <span className="text-2xl font-bold text-muted-foreground">Loading…</span>
-              ) : (
-                <span className="text-sm text-muted-foreground">
-                  Price unavailable — check Dexscreener
-                </span>
-              )}
-            </div>
+    <Panel title="Live price" headerRight="live" emphasis bodyClassName="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="flex-shrink-0 rounded-sm border border-border bg-input/40 p-3 text-primary">
+            <TrendingUp className="h-6 w-6" />
           </div>
-          <Button variant="outline" size="sm" className="gap-2" asChild>
-            <a href={DEXSCREENER_CHART_URL} target="_blank" rel="noopener noreferrer">
-              View chart
-              <ExternalLink className="h-4 w-4" />
-            </a>
-          </Button>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wide text-accent">$wWojakcoin price (Base)</p>
+            {status === "ok" ? (
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="font-sans text-2xl font-bold text-primary">
+                  ${priceUsd !== null ? formatPrice(priceUsd) : ""}
+                </span>
+                {change24h !== null && (
+                  <span className={`font-sans text-sm font-medium ${up ? "text-primary" : "text-destructive"}`}>
+                    {up ? "▲" : "▼"} {Math.abs(change24h).toFixed(2)}% 24h
+                  </span>
+                )}
+              </div>
+            ) : status === "loading" ? (
+              <span className="font-sans text-2xl font-bold text-muted-foreground">Loading…</span>
+            ) : (
+              <span className="font-sans text-sm text-muted-foreground">
+                Price unavailable — check Dexscreener
+              </span>
+            )}
+          </div>
         </div>
-        <p className="text-xs text-muted-foreground mt-3">
-          Live on-chain price · wWojakcoin/ETH pool on Base · refreshes every 60s
-        </p>
-      </CardContent>
-    </Card>
+        <Button variant="outline" size="sm" className="gap-2" asChild>
+          <a href={DEXSCREENER_CHART_URL} target="_blank" rel="noopener noreferrer">
+            View chart
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </Button>
+      </div>
+      <p className="font-sans text-xs text-muted-foreground">
+        live on-chain price · wWojakcoin/ETH pool on Base · refreshes every 60s
+      </p>
+    </Panel>
   )
 }
 
@@ -157,38 +157,41 @@ function BridgeReserveCard() {
   const fillPct = backed == null ? 0 : Math.max(0, Math.min(backed, 100))
 
   return (
-    <Card className="border-2 border-primary/30">
-      <CardHeader className="bg-secondary/50">
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-primary/10 text-primary">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <CardTitle className="text-xl">Proof of Reserve</CardTitle>
-              <p className="text-sm text-muted-foreground">
-                Native WJK locked vs. wWojakcoin minted
-              </p>
-            </div>
+    <Panel
+      title="Proof of reserve"
+      headerRight={status === "ok" && backed != null ? (fullyBacked ? "1:1 backed" : "alert") : "reserve"}
+      bodyClassName="space-y-0"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="rounded-sm border border-border bg-input/40 p-2 text-primary">
+            <ShieldCheck className="h-5 w-5" />
           </div>
-          {status === "ok" && backed != null && (
-            <span
-              className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${
-                fullyBacked
-                  ? "bg-green-500/15 text-green-400 border-green-500/30"
-                  : "bg-red-500/15 text-red-400 border-red-500/30"
-              }`}
-            >
-              {fullyBacked ? "● Fully backed" : "● Under-collateralized"}
-            </span>
-          )}
+          <div>
+            <h3 className="font-sans text-lg font-semibold text-primary">Proof of Reserve</h3>
+            <p className="font-sans text-xs text-muted-foreground">
+              Native WJK locked vs. wWojakcoin minted
+            </p>
+          </div>
         </div>
-      </CardHeader>
-      <CardContent className="pt-6">
+        {status === "ok" && backed != null && (
+          <Badge
+            variant="outline"
+            className={`font-sans ${
+              fullyBacked
+                ? "border-primary/40 text-primary"
+                : "border-destructive/40 text-destructive"
+            }`}
+          >
+            {fullyBacked ? "● Fully backed" : "● Under-collateralized"}
+          </Badge>
+        )}
+      </div>
+      <div className="pt-6">
         {status === "loading" ? (
-          <p className="text-sm text-muted-foreground">Loading reserve data…</p>
+          <p className="font-sans text-sm text-muted-foreground">Loading reserve data…</p>
         ) : status === "error" || !data ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="font-sans text-sm text-muted-foreground">
             Live reserve data is unavailable right now.{" "}
             <a
               href={RESERVE_DASHBOARD_URL}
@@ -203,43 +206,43 @@ function BridgeReserveCard() {
         ) : (
           <>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-lg border bg-muted/40 px-4 py-3">
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Lock className="h-3.5 w-3.5" /> Native WJK locked (custody)
+              <div className="rounded-sm border border-border bg-card/40 px-4 py-3 transition-colors hover:border-primary/50">
+                <div className="flex items-center gap-1.5 font-sans text-xs text-accent">
+                  <Lock className="h-3.5 w-3.5 text-primary" /> Native WJK locked (custody)
                 </div>
-                <p className="text-2xl font-bold mt-1 break-all">{fmtAmount(data.nativeLocked)}</p>
-                <p className="text-xs text-muted-foreground">WJK</p>
+                <p className="mt-1 break-all font-mono text-2xl font-bold text-primary">{fmtAmount(data.nativeLocked)}</p>
+                <p className="font-sans text-xs text-muted-foreground">WJK</p>
               </div>
-              <div className="rounded-lg border bg-muted/40 px-4 py-3">
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Coins className="h-3.5 w-3.5" /> wWojakcoin minted (Base)
+              <div className="rounded-sm border border-border bg-card/40 px-4 py-3 transition-colors hover:border-primary/50">
+                <div className="flex items-center gap-1.5 font-sans text-xs text-accent">
+                  <Coins className="h-3.5 w-3.5 text-primary" /> wWojakcoin minted (Base)
                 </div>
-                <p className="text-2xl font-bold mt-1 break-all">{fmtAmount(data.wrappedSupply)}</p>
-                <p className="text-xs text-muted-foreground">wWJK · total supply</p>
+                <p className="mt-1 break-all font-mono text-2xl font-bold text-primary">{fmtAmount(data.wrappedSupply)}</p>
+                <p className="font-sans text-xs text-muted-foreground">wWJK · total supply</p>
               </div>
             </div>
 
             <div className="mt-5">
-              <div className="flex items-baseline justify-between mb-1.5">
-                <span className="text-sm font-medium">Peg check</span>
-                <span className={`text-sm font-bold ${fullyBacked ? "text-green-400" : "text-red-400"}`}>
+              <div className="mb-1.5 flex items-baseline justify-between">
+                <span className="font-sans text-sm font-medium text-muted-foreground">Peg check</span>
+                <span className={`font-sans text-sm font-bold ${fullyBacked ? "text-primary" : "text-destructive"}`}>
                   {backed != null ? `${backed.toFixed(2)}% backed` : "—"}
                 </span>
               </div>
-              <div className="h-2.5 w-full rounded-full bg-muted overflow-hidden">
+              <div className="h-2.5 w-full overflow-hidden rounded-sm border border-border bg-muted">
                 <div
-                  className={`h-full rounded-full ${fullyBacked ? "bg-green-500" : "bg-red-500"}`}
+                  className={`h-full ${fullyBacked ? "bg-primary" : "bg-destructive"}`}
                   style={{ width: `${fillPct}%` }}
                 />
               </div>
               {data.delta != null && (
-                <p className="text-xs text-muted-foreground mt-2">
+                <p className="mt-2 font-sans text-xs text-muted-foreground">
                   {surplus ? (
-                    <span className="text-green-400 font-medium">
+                    <span className="font-medium text-primary">
                       Surplus +{fmtAmount(data.delta)} WJK
                     </span>
                   ) : (
-                    <span className="text-red-400 font-medium">
+                    <span className="font-medium text-destructive">
                       Deficit {fmtAmount(data.delta)} WJK
                     </span>
                   )}{" "}
@@ -249,37 +252,37 @@ function BridgeReserveCard() {
               )}
             </div>
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 text-sm">
+            <div className="mt-5 grid gap-3 font-sans text-sm sm:grid-cols-2">
               {data.custodyAddress && (
-                <div className="rounded-lg border bg-muted/30 px-3 py-2">
-                  <div className="text-xs text-muted-foreground mb-0.5">
+                <div className="rounded-sm border border-border bg-card/40 px-3 py-2 transition-colors hover:border-primary/50">
+                  <div className="mb-0.5 font-sans text-xs text-accent">
                     Custody address (multisig)
                   </div>
                   <a
                     href={`${WJK_EXPLORER_ADDRESS}${data.custodyAddress}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs break-all text-primary hover:underline"
+                    className="break-all font-mono text-xs text-primary hover:underline"
                   >
                     {data.custodyAddress}
                   </a>
                 </div>
               )}
-              <div className="rounded-lg border bg-muted/30 px-3 py-2">
-                <div className="text-xs text-muted-foreground mb-0.5">Backed by</div>
-                <div className="text-xs">
+              <div className="rounded-sm border border-border bg-card/40 px-3 py-2 transition-colors hover:border-primary/50">
+                <div className="mb-0.5 font-sans text-xs text-accent">Backed by</div>
+                <div className="font-sans text-xs text-muted-foreground">
                   {data.utxoCount != null ? `${data.utxoCount} on-chain UTXOs` : "on-chain UTXOs"}
                   {data.feeBps != null ? ` · ${(data.feeBps / 100).toFixed(2)}% bridge fee` : ""}
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4">
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
               <a
                 href={RESERVE_DASHBOARD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-primary hover:underline"
               >
                 Full proof-of-reserve dashboard <ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -287,20 +290,20 @@ function BridgeReserveCard() {
                 href={BASESCAN_TOKEN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-primary hover:underline"
               >
                 Verify wWJK contract on BaseScan <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
           </>
         )}
-        <p className="text-[11px] text-muted-foreground mt-4">
+        <p className="mt-4 font-sans text-[11px] text-muted-foreground">
           Live from the bridge reserve endpoint · refreshes every 60s. wWojakcoin is a standard
           ERC-20 wrapper — no mint backdoor or transfer tax; minting is gated 1:1 on verified WJK
           deposits.
         </p>
-      </CardContent>
-    </Card>
+      </div>
+    </Panel>
   )
 }
 
@@ -390,9 +393,9 @@ export function BridgeSection() {
   return (
     <section className="w-full">
       <div className="mx-auto px-4 max-w-7xl">
-        <div className="flex flex-col gap-4 text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-balance">Bridge</h2>
-          <p className="text-lg md:text-xl text-muted-foreground text-pretty">
+        <div className="mx-auto mb-16 max-w-3xl">
+          <SectionHeading kicker="Bridge" title="Bridge" />
+          <p className="mt-4 text-center font-sans text-base text-muted-foreground text-pretty md:text-lg">
             Bridge your $WJK over to $wWojakcoin on Base-ETH anytime.
           </p>
         </div>
@@ -405,55 +408,53 @@ export function BridgeSection() {
           <BridgeReserveCard />
 
           {/* Open bridge portal */}
-          <Card className="border-2 border-primary/40">
-            <CardContent className="pt-6">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-primary/10 text-primary flex-shrink-0">
-                    <ArrowLeftRight className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold">WJK ↔ wWojakcoin Bridge</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Move WojakCoin between the WJK chain and Base-ETH.
-                    </p>
-                  </div>
+          <Panel title="Bridge portal" headerRight="exec" emphasis>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-3">
+                <div className="flex-shrink-0 rounded-sm border border-border bg-input/40 p-3 text-primary">
+                  <ArrowLeftRight className="h-6 w-6" />
                 </div>
-                <Button className="gap-2 shrink-0" asChild>
-                  <a href={BRIDGE_PORTAL_URL} target="_blank" rel="noopener noreferrer">
-                    Open Bridge Portal
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                </Button>
+                <div>
+                  <h3 className="font-sans text-lg font-semibold text-primary">WJK ↔ wWojakcoin Bridge</h3>
+                  <p className="font-sans text-sm text-muted-foreground">
+                    Move WojakCoin between the WJK chain and Base-ETH.
+                  </p>
+                </div>
               </div>
-            </CardContent>
-          </Card>
+              <Button className="gap-2 shrink-0" asChild>
+                <a href={BRIDGE_PORTAL_URL} target="_blank" rel="noopener noreferrer">
+                  Open Bridge Portal
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              </Button>
+            </div>
+          </Panel>
 
           {/* Store $wWojakcoin */}
           <div>
-            <h3 className="text-2xl font-bold mb-2 text-center">Store $wWojakcoin</h3>
-            <p className="text-sm text-muted-foreground text-center max-w-2xl mx-auto mb-4">
+            <h3 className="mb-2 text-center font-sans text-2xl font-semibold text-primary">Store $wWojakcoin</h3>
+            <p className="mx-auto mb-4 max-w-2xl text-center font-sans text-sm text-muted-foreground leading-relaxed">
               $wWojakcoin is an ERC-20 token on Base-ETH, so it&apos;s held in EVM wallets like
               MetaMask and Phantom. Import it using the token contract below.
             </p>
-            <div className="mx-auto mb-6 max-w-xl rounded-lg border bg-muted/50 px-4 py-3 text-center">
-              <span className="text-xs text-muted-foreground">$wWojakcoin token contract (Base)</span>
-              <p className="font-mono text-xs sm:text-sm break-all mt-1">{WWOJAK_BASE_CONTRACT}</p>
+            <div className="mx-auto mb-6 max-w-xl rounded-sm border border-border bg-card/40 px-4 py-3 text-center transition-colors hover:border-primary/50">
+              <span className="font-sans text-xs text-accent">$wWojakcoin token contract (Base)</span>
+              <p className="mt-1 break-all font-mono text-xs text-primary sm:text-sm">{WWOJAK_BASE_CONTRACT}</p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2">
               {storageWallets.map((sw, index) => (
-                <Card key={index} className="border-2 hover:border-primary transition-all">
-                  <CardHeader className="bg-secondary/50">
+                <Card key={index} className="rounded-sm border border-border bg-card/40 transition-colors hover:border-primary/50">
+                  <CardHeader className="bg-muted/40">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                      <div className="rounded-sm border border-border bg-input/40 p-2 text-primary">
                         <Wallet className="h-5 w-5" />
                       </div>
-                      <CardTitle className="text-xl">{sw.name}</CardTitle>
+                      <CardTitle className="font-sans text-xl text-primary">{sw.name}</CardTitle>
                     </div>
                   </CardHeader>
-                  <CardContent className="pt-6 flex flex-col gap-4">
-                    <p className="text-muted-foreground">{sw.description}</p>
-                    <Button variant="outline" className="w-full gap-2 mt-auto" asChild>
+                  <CardContent className="flex flex-col gap-4 pt-6">
+                    <p className="font-sans text-sm text-muted-foreground leading-relaxed">{sw.description}</p>
+                    <Button variant="outline" className="mt-auto w-full gap-2" asChild>
                       <a href={sw.url} target="_blank" rel="noopener noreferrer">
                         {sw.cta}
                         <ExternalLink className="h-4 w-4" />
@@ -467,16 +468,16 @@ export function BridgeSection() {
 
           {/* Trade here */}
           <div>
-            <h3 className="text-2xl font-bold mb-4 text-center">Trade $wWojakcoin</h3>
+            <h3 className="mb-4 text-center font-sans text-2xl font-semibold text-primary">Trade $wWojakcoin</h3>
             <div className="grid gap-6 sm:grid-cols-2">
               {tradeLinks.map((link, index) => (
-                <Card key={index} className="border-2 hover:border-primary transition-all">
-                  <CardHeader className="bg-secondary/50">
-                    <CardTitle className="text-xl">{link.name}</CardTitle>
+                <Card key={index} className="rounded-sm border border-border bg-card/40 transition-colors hover:border-primary/50">
+                  <CardHeader className="bg-muted/40">
+                    <CardTitle className="font-sans text-xl text-primary">{link.name}</CardTitle>
                   </CardHeader>
-                  <CardContent className="pt-6 flex flex-col gap-4">
-                    <p className="text-muted-foreground">{link.description}</p>
-                    <Button className="w-full gap-2 mt-auto" asChild>
+                  <CardContent className="flex flex-col gap-4 pt-6">
+                    <p className="font-sans text-sm text-muted-foreground leading-relaxed">{link.description}</p>
+                    <Button className="mt-auto w-full gap-2" asChild>
                       <a href={link.url} target="_blank" rel="noopener noreferrer">
                         {link.cta}
                         <ExternalLink className="h-4 w-4" />
@@ -489,123 +490,113 @@ export function BridgeSection() {
           </div>
 
           {/* How to bridge */}
-          <Card className="border-2">
-            <CardHeader className="bg-secondary/50">
-              <CardTitle className="text-2xl">How to bridge</CardTitle>
-              <p className="text-sm text-muted-foreground">WJK → wWojakcoin (deposit)</p>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <ol className="space-y-6">
-                {steps.map((step, index) => {
-                  const Icon = step.icon
-                  return (
-                    <li key={index} className="flex gap-4">
-                      <div className="flex flex-col items-center flex-shrink-0">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary font-bold">
-                          {index + 1}
-                        </div>
+          <Panel title="How to bridge" headerRight="deposit">
+            <p className="mb-5 font-sans text-sm">
+              <span className="text-foreground">WJK → wWojakcoin (deposit)</span>
+            </p>
+            <ol className="space-y-6">
+              {steps.map((step, index) => {
+                const Icon = step.icon
+                return (
+                  <li key={index} className="flex gap-4">
+                    <div className="flex flex-shrink-0 flex-col items-center">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-primary/40 bg-input/40 font-sans font-bold text-primary">
+                        {index + 1}
                       </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <Icon className="h-4 w-4 text-primary" />
-                          <h4 className="font-semibold">{step.title}</h4>
-                        </div>
-                        <p className="text-sm text-muted-foreground">{step.body}</p>
-                        {step.links && step.links.length > 0 && (
-                          <div className="flex flex-wrap gap-x-4 gap-y-2 mt-2">
-                            {step.links.map((l, i) => (
-                              <Link
-                                key={i}
-                                href={l.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-                              >
-                                {l.label}
-                                <ExternalLink className="h-3.5 w-3.5" />
-                              </Link>
-                            ))}
-                          </div>
-                        )}
+                    </div>
+                    <div className="flex-1">
+                      <div className="mb-1 flex items-center gap-2">
+                        <Icon className="h-4 w-4 text-primary" />
+                        <h4 className="font-sans font-semibold text-primary">{step.title}</h4>
                       </div>
-                    </li>
-                  )
-                })}
-              </ol>
+                      <p className="font-sans text-sm text-muted-foreground leading-relaxed">{step.body}</p>
+                      {step.links && step.links.length > 0 && (
+                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                          {step.links.map((l, i) => (
+                            <Link
+                              key={i}
+                              href={l.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-primary hover:underline"
+                            >
+                              {l.label}
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                )
+              })}
+            </ol>
 
-              {/* Reverse direction */}
-              <div className="mt-6 rounded-lg border bg-muted/40 p-4">
-                <div className="flex items-center gap-2 mb-1">
-                  <ArrowLeftRight className="h-4 w-4 text-primary" />
-                  <h4 className="font-semibold text-sm">Going back: wWojakcoin → WJK</h4>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  In the portal, approve the bridge and initiate a withdrawal to your WJK address.
-                  Relayers (2-of-3) verify it on-chain and pay out native WJK, minus the bridge fee
-                  and a small network fee — typically in 15–30 minutes.
-                </p>
+            {/* Reverse direction */}
+            <div className="mt-6 rounded-sm border border-border bg-card/40 p-4 transition-colors hover:border-primary/50">
+              <div className="mb-1 flex items-center gap-2">
+                <ArrowLeftRight className="h-4 w-4 text-primary" />
+                <h4 className="font-sans text-sm font-semibold text-primary">Going back: wWojakcoin → WJK</h4>
               </div>
+              <p className="font-sans text-sm text-muted-foreground leading-relaxed">
+                In the portal, approve the bridge and initiate a withdrawal to your WJK address.
+                Relayers (2-of-3) verify it on-chain and pay out native WJK, minus the bridge fee
+                and a small network fee — typically in 15–30 minutes.
+              </p>
+            </div>
 
-              <Button variant="outline" className="w-full gap-2 mt-6" asChild>
-                <a href={BRIDGE_GUIDE_URL} target="_blank" rel="noopener noreferrer">
-                  <BookOpen className="h-4 w-4" />
-                  Read the full bridge guide
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </Button>
-            </CardContent>
-          </Card>
+            <Button variant="outline" className="mt-6 w-full gap-2" asChild>
+              <a href={BRIDGE_GUIDE_URL} target="_blank" rel="noopener noreferrer">
+                <BookOpen className="h-4 w-4" />
+                Read the full bridge guide
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </Button>
+          </Panel>
 
           {/* Key details */}
-          <Card className="border-2">
-            <CardHeader className="bg-secondary/50">
-              <CardTitle className="text-2xl">Key details</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <dl className="grid gap-4 sm:grid-cols-2">
-                {bridgeFacts.map((fact, index) => (
-                  <div key={index} className="flex flex-col rounded-lg border bg-muted/40 px-4 py-3">
-                    <dt className="text-xs text-muted-foreground">{fact.label}</dt>
-                    <dd className="font-semibold">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </CardContent>
-          </Card>
+          <Panel title="Key details" headerRight="config">
+            <dl className="grid gap-4 sm:grid-cols-2">
+              {bridgeFacts.map((fact, index) => (
+                <div key={index} className="flex flex-col rounded-sm border border-border bg-card/40 px-4 py-3 transition-colors hover:border-primary/50">
+                  <dt className="font-sans text-xs text-accent">{fact.label}</dt>
+                  <dd className="font-sans font-semibold text-primary">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Panel>
 
           {/* Safety note */}
-          <Card className="border-2 border-yellow-500/30">
-            <CardContent className="pt-6">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-yellow-500/10 text-yellow-400 flex-shrink-0">
-                  <AlertTriangle className="h-6 w-6" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold mb-2">Bridge safely</h3>
-                  <ul className="text-sm text-muted-foreground space-y-2 list-disc pl-4">
-                    <li>
-                      The portal is in testing (Phase 1). Bridge a small amount first before sending a
-                      larger transfer.
-                    </li>
-                    <li>
-                      Use a self-custody wallet only — never send WJK from or to an exchange address.
-                    </li>
-                    <li>
-                      Verify the custody address shown in the portal against official announcements,
-                      and confirm you&apos;re on{" "}
-                      <span className="font-mono">wojakcoin-bridge.dedoo.xyz</span> before sending.
-                    </li>
-                    <li>Withdrawals are irreversible — triple-check your WJK destination address.</li>
-                    <li>
-                      Phase 1 uses a trusted 2-of-3 relayer set run by the Wojakcoin dev team (not yet
-                      trustless).
-                    </li>
-                    <li>Never share your private keys or seed phrase.</li>
-                  </ul>
-                </div>
+          <Panel title="Safety first" headerRight="warning">
+            <div className="flex items-start gap-4">
+              <div className="flex-shrink-0 rounded-sm border border-accent/40 bg-input/40 p-3 text-accent">
+                <AlertTriangle className="h-6 w-6" />
               </div>
-            </CardContent>
-          </Card>
+              <div>
+                <h3 className="mb-2 font-sans text-lg font-semibold text-accent">Bridge safely</h3>
+                <ul className="list-disc space-y-2 pl-4 font-sans text-sm text-muted-foreground leading-relaxed marker:text-accent">
+                  <li>
+                    The portal is in testing (Phase 1). Bridge a small amount first before sending a
+                    larger transfer.
+                  </li>
+                  <li>
+                    Use a self-custody wallet only — never send WJK from or to an exchange address.
+                  </li>
+                  <li>
+                    Verify the custody address shown in the portal against official announcements,
+                    and confirm you&apos;re on{" "}
+                    <span className="font-sans text-primary">wojakcoin-bridge.dedoo.xyz</span> before sending.
+                  </li>
+                  <li>Withdrawals are irreversible — triple-check your WJK destination address.</li>
+                  <li>
+                    Phase 1 uses a trusted 2-of-3 relayer set run by the Wojakcoin dev team (not yet
+                    trustless).
+                  </li>
+                  <li>Never share your private keys or seed phrase.</li>
+                </ul>
+              </div>
+            </div>
+          </Panel>
         </div>
       </div>
     </section>

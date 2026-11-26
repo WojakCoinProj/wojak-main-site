@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { SectionHeading } from "@/components/ui/panel"
 
 // Single source of truth for the FAQ — rendered visibly below AND emitted as
 // FAQPage JSON-LD on the homepage (the visible text matches the structured data,
@@ -42,7 +43,7 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Where can I check the WojakCoin price and trade it?",
-    a: "You can check the live WojakCoin (WJK) price and trade native WJK on the exchanges listed on the Exchanges page. WJK trades as a WJK/USDT pair on NonKYC (the primary listing), plus QuTrade, NestEx, and Rabid Rabbit, with WJK/LTC and WJK/DOGE pairs on GateVia and support on Komodo. Separately, the wrapped version — wWojakcoin (wWJK) on Base — shows a live price on the Bridge page and trades against ETH on Uniswap.",
+    a: "You can check the live WojakCoin (WJK) price and trade native WJK on the exchanges listed on the Exchanges page. WJK trades as a WJK/USDT pair on NonKYC (the primary listing), plus AnonKYC, QuTrade, NestEx, and Rabid Rabbit, with WJK/LTC and WJK/DOGE pairs on GateVia and support on Komodo. Separately, the wrapped version — wWojakcoin (wWJK) on Base — shows a live price on the Bridge page and trades against ETH on Uniswap.",
   },
   {
     q: "Is WojakCoin a fair launch with no premine?",
@@ -58,43 +59,48 @@ export function FaqSection() {
   return (
     <section className="w-full py-16" aria-labelledby="faq-heading">
       <div className="mx-auto px-4 max-w-4xl">
-        <div className="flex flex-col gap-4 text-center max-w-3xl mx-auto mb-10">
-          <h2 id="faq-heading" className="text-3xl md:text-5xl font-bold text-balance">
-            WojakCoin (WJK) — Frequently Asked Questions
-          </h2>
-          <p className="text-lg text-muted-foreground text-pretty">
-            Everything about Wojak coin &amp; Wojakcoin 2017 — what it is, how to buy, mine, store,
-            and bridge WJK.
-          </p>
-        </div>
+        <SectionHeading
+          id="faq-heading"
+          kicker="Questions"
+          title="Frequently Asked Questions"
+          className="mx-auto mb-4 max-w-3xl"
+        />
+        <p className="mx-auto mb-10 max-w-3xl text-center font-sans text-sm text-muted-foreground text-pretty md:text-base">
+          Everything about Wojak coin &amp; Wojakcoin 2017 — what it is, how to buy, mine, store,
+          and bridge WJK.
+        </p>
 
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {FAQ_ITEMS.map((item, i) => (
             <details
               key={i}
-              className="group rounded-lg border-2 border-border bg-card/40 px-5 py-4 [&_summary::-webkit-details-marker]:hidden"
+              className="group rounded-sm border border-border bg-card/40 px-5 py-4 transition-colors open:border-primary/50 open:bg-primary/5 hover:border-primary/40 [&_summary::-webkit-details-marker]:hidden"
             >
-              <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold list-none">
-                <span>{item.q}</span>
-                <span className="text-primary transition-transform group-open:rotate-45 shrink-0 text-xl leading-none">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-sans font-semibold">
+                <span className="flex items-start gap-2">
+                  <span className="shrink-0 text-accent">?</span>
+                  <span>{item.q}</span>
+                </span>
+                <span className="shrink-0 text-xl leading-none text-primary transition-transform group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-muted-foreground leading-relaxed">{item.a}</p>
+              <p className="mt-3 border-l-2 border-primary/30 pl-4 font-sans text-sm leading-relaxed text-muted-foreground">
+                {item.a}
+              </p>
             </details>
           ))}
         </div>
 
-        <p className="text-center text-sm text-muted-foreground mt-8">
-          Still have questions? Visit the{" "}
+        <p className="mt-8 text-center font-sans text-sm text-muted-foreground">
+          still stuck? visit{" "}
           <Link href="/community" className="text-primary hover:underline">
-            Community
+            ./community
           </Link>{" "}
-          page or read the{" "}
+          or read the{" "}
           <Link href="/whitepaper" className="text-primary hover:underline">
-            whitepaper
+            ./whitepaper
           </Link>
-          .
         </p>
       </div>
     </section>

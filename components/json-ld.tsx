@@ -1,4 +1,4 @@
-import { breadcrumbLd, webPageLd } from "@/lib/structured-data"
+import { breadcrumbLd, serializeJsonLd, webPageLd } from "@/lib/structured-data"
 
 /** Renders one or more JSON-LD blocks (server-rendered into the document). */
 export function JsonLd({ data }: { data: object | object[] }) {
@@ -9,7 +9,7 @@ export function JsonLd({ data }: { data: object | object[] }) {
         <script
           key={i}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(d) }}
         />
       ))}
     </>
