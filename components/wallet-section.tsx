@@ -9,9 +9,9 @@ import { SectionHeading, Panel } from "@/components/ui/panel"
 const wallets = [
   {
     name: "WojakCore",
-    url: "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.3.0",
+    url: "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.4.0",
     description:
-      "Official WojakCoin core wallet and reference implementation (latest release 1.21.3.0). Full node, desktop wallet, and source code on GitHub — Linux (x86_64 and ARM64), Windows, and macOS builds. Bridge capable — move WJK across the WJK ↔ wWojakcoin bridge to Base-ETH.",
+      "Official WojakCoin core wallet and reference implementation (latest release 1.21.4.0). Full node, desktop wallet, and source code on GitHub — Linux (x86_64 and ARM64) and Windows builds. Bridge capable — move WJK across the WJK ↔ wWojakcoin bridge to Base-ETH.",
     features: [
       "Official core",
       "Full node",
