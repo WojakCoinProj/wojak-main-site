@@ -3,9 +3,9 @@ import { ExternalLink, Download, Settings, Play, RefreshCw, Server, Terminal } f
 import { SectionHeading, Panel } from "@/components/ui/panel"
 
 const RELEASES_URL = "https://github.com/WojakCoinProj/wojakcore/releases/latest"
-const RELEASE_TAG_URL = "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.3.0"
+const RELEASE_TAG_URL = "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.4.0"
 const SOURCE_URL = "https://github.com/WojakCoinProj/wojakcore"
-const CORE_VERSION = "1.21.3.0"
+const CORE_VERSION = "1.21.4.0"
 
 const params = [
   { label: "Algorithm", value: "SHA-256 (PoW)" },
@@ -20,7 +20,7 @@ const steps = [
   {
     icon: Download,
     title: "1. Download WojakCore",
-    body: `Grab the latest WojakCore release (${CORE_VERSION}) for your OS — Linux (x86_64 or ARM64), Windows, or macOS. Each archive contains the node daemon (wojakcoind), the CLI (wojakcoin-cli), and the desktop wallet (wojakcoin-qt); on macOS the Qt wallet ships as a separate .app download.`,
+    body: `Grab the latest WojakCore release (${CORE_VERSION}) for your OS — Linux (x86_64 or ARM64) or Windows. Each archive contains the node daemon (wojakcoind), the CLI (wojakcoin-cli), and the desktop wallet (wojakcoin-qt).`,
     link: { label: "WojakCore releases on GitHub", url: RELEASES_URL },
   },
   {
@@ -55,21 +55,25 @@ export function RunANodeSection() {
         </p>
 
         <div className="max-w-4xl mx-auto space-y-6 mb-12">
-          <Panel title="Miners & node operators — update required" headerRight="1.21.3.0" emphasis bodyClassName="space-y-3">
+          <Panel title="Miners & node operators — update required" headerRight={CORE_VERSION} emphasis bodyClassName="space-y-3">
             <p className="font-sans text-sm leading-relaxed text-muted-foreground">
               Upgrade to <span className="font-semibold text-primary">WojakCore {CORE_VERSION}</span>{" "}
-              before mainnet height <span className="font-semibold text-foreground">180,000</span>.
-              Older software will produce invalid or orphaned blocks after the activation heights.
-              Mining pools should use <span className="text-foreground">getblocktemplate</span> (no{" "}
-              <span className="text-foreground">-mineraddress</span>) and read the{" "}
-              <span className="text-foreground">foundation</span> array for non-miner coinbase outputs.
+              before mainnet height <span className="font-semibold text-foreground">271,000</span>{" "}
+              (estimated Monday, Dec 28, 2026) to stay on the main chain. This is a mandatory consensus
+              update for mining pools, exchanges, explorers, Electrum servers, and node operators.
             </p>
             <ul className="list-disc space-y-1 pl-5 font-sans text-sm leading-relaxed text-muted-foreground">
               <li>
-                <span className="text-foreground">180,000</span> — dev fund split 90/8/2 (miner / LP pool / dev vault)
+                <span className="text-foreground">271,000</span> — ASERT difficulty adjustment (DAA V3) activates, with a 3-hour half-life for steadier ~2-minute blocks
               </li>
               <li>
-                <span className="text-foreground">190,000</span> — 15-minute max future block time (time-warp mitigation)
+                <span className="text-foreground">20-block</span> maximum reorg protection, enforced after initial sync
+              </li>
+              <li>
+                <span className="text-foreground">New checkpoints</span> at 100,000, 180,000, 210,000, 250,000, and 268,000, with updated minimum chainwork
+              </li>
+              <li>
+                <span className="text-foreground">Clock adjustment</span> tightened from 70 minutes to 5 minutes
               </li>
             </ul>
             <a

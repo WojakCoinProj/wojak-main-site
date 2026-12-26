@@ -3,8 +3,8 @@ import { Card } from "@/components/ui/card"
 import { SectionHeading, Panel } from "@/components/ui/panel"
 import { BarChart3, ExternalLink } from "lucide-react"
 
-const CORE_RELEASE_URL = "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.3.0"
-const CORE_VERSION = "1.21.3.0"
+const CORE_RELEASE_URL = "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.4.0"
+const CORE_VERSION = "1.21.4.0"
 
 const pools = [
   {
@@ -52,13 +52,14 @@ export function MiningPoolsSection() {
         </p>
 
         <div className="mx-auto mb-10 max-w-3xl">
-          <Panel title="Pool operators & miners — update before 180,000" headerRight={CORE_VERSION} emphasis bodyClassName="space-y-3">
+          <Panel title="Pool operators & miners — update before 271,000" headerRight={CORE_VERSION} emphasis bodyClassName="space-y-3">
             <p className="font-sans text-sm leading-relaxed text-muted-foreground">
               Run <span className="font-semibold text-primary">WojakCore {CORE_VERSION}</span> (or later)
               on every mining node before height{" "}
-              <span className="font-semibold text-foreground">180,000</span>. Older nodes will orphan after the
-              dev-fund activation; the 15-minute future-block limit activates at{" "}
-              <span className="font-semibold text-foreground">190,000</span>. Pools: use{" "}
+              <span className="font-semibold text-foreground">271,000</span> (estimated Monday, Dec 28, 2026).
+              This mandatory consensus update activates the ASERT difficulty adjustment (DAA V3) at{" "}
+              <span className="font-semibold text-foreground">271,000</span> and adds 20-block maximum reorg
+              protection and new checkpoints; older nodes will not stay on the main chain. Pools: use{" "}
               <span className="text-foreground">getblocktemplate</span> without{" "}
               <span className="text-foreground">-mineraddress</span>; build coinbase from{" "}
               <span className="text-foreground">coinbasevalue</span> + the{" "}

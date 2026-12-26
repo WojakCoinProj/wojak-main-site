@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/panel"
 
 export function SpecsSection() {
   const specs = [
-    { label: "Core Version", value: "1.21.3.0", badge: true },
+    { label: "Core Version", value: "1.21.4.0", badge: true },
     { label: "Algorithm", value: "SHA-256", badge: true },
     { label: "Type", value: "PoW (Proof of Work)" },
     { label: "Difficulty Adjustment", value: "DGW-style (Block 1000+)", badge: true },
