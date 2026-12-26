@@ -10,7 +10,7 @@ export function SpecsSection() {
     { label: "Core Version", value: "1.21.4.0", badge: true },
     { label: "Algorithm", value: "SHA-256", badge: true },
     { label: "Type", value: "PoW (Proof of Work)" },
-    { label: "Difficulty Adjustment", value: "ASERT (Block 271,000+; formerly DGW-style)", badge: true },
+    { label: "Difficulty Adjustment", value: "ASERT (Block 271,000+)", badge: true },
     { label: "RPC Port", value: "20760" },
     { label: "P2P Port", value: "20759" },
     { label: "Block Reward", value: "100 coins" },
@@ -57,15 +57,15 @@ export function SpecsSection() {
               {specs.map((spec, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-between gap-3 p-4 rounded-sm border border-border bg-card/40 transition-colors hover:border-primary/50 hover:bg-primary/5"
+                  className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 p-4 rounded-sm border border-border bg-card/40 transition-colors hover:border-primary/50 hover:bg-primary/5"
                 >
-                  <span className="flex items-center gap-2 font-sans text-sm font-medium text-muted-foreground">
+                  <span className="flex min-w-0 items-center gap-2 font-sans text-sm font-medium text-muted-foreground">
                     <span className="text-accent">▸</span>
                     {spec.label}
                   </span>
-                  <span className="font-sans text-sm text-primary text-right">
+                  <span className="ml-auto min-w-0 max-w-full font-sans text-sm text-primary text-right">
                     {spec.badge ? (
-                      <Badge variant="secondary" className="font-sans">
+                      <Badge variant="secondary" className="max-w-full whitespace-normal text-right font-sans">
                         {spec.value}
                       </Badge>
                     ) : (
