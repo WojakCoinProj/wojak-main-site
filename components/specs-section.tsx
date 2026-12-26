@@ -10,7 +10,7 @@ export function SpecsSection() {
     { label: "Core Version", value: "1.21.4.0", badge: true },
     { label: "Algorithm", value: "SHA-256", badge: true },
     { label: "Type", value: "PoW (Proof of Work)" },
-    { label: "Difficulty Adjustment", value: "DGW-style (Block 1000+)", badge: true },
+    { label: "Difficulty Adjustment", value: "ASERT (Block 271,000+; formerly DGW-style)", badge: true },
     { label: "RPC Port", value: "20760" },
     { label: "P2P Port", value: "20759" },
     { label: "Block Reward", value: "100 coins" },
