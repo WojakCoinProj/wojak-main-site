@@ -112,7 +112,7 @@ export function Header() {
           </span>
           <span className="flex items-center gap-5">
             <span>SHA-256 Proof-of-Work</span>
-            <span className="hidden lg:inline">Core 1.21.4.0</span>
+            <span className="hidden lg:inline">Core 1.21.5.0</span>
             <span className="hidden lg:inline">44.2M max supply</span>
             <span className="hidden lg:inline">0% premine</span>
           </span>

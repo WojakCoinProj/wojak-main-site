@@ -7,10 +7,10 @@ import { SectionHeading } from "@/components/ui/panel"
 
 export function SpecsSection() {
   const specs = [
-    { label: "Core Version", value: "1.21.4.0", badge: true },
+    { label: "Core Version", value: "1.21.5.0", badge: true },
     { label: "Algorithm", value: "SHA-256", badge: true },
     { label: "Type", value: "PoW (Proof of Work)" },
-    { label: "Difficulty Adjustment", value: "ASERT (Block 271,000+)", badge: true },
+    { label: "Difficulty Adjustment", value: "ASERT from Block 271,000; 45-minute half-life from Block 273,600", badge: true },
     { label: "RPC Port", value: "20760" },
     { label: "P2P Port", value: "20759" },
     { label: "Block Reward", value: "100 coins" },
@@ -75,6 +75,18 @@ export function SpecsSection() {
                 </div>
               ))}
             </div>
+            <p className="mt-6 text-center font-sans text-sm leading-relaxed text-muted-foreground text-pretty">
+              <span className="font-semibold text-foreground">Mandatory update before block 273,600 (est. Fri, Jan 1, 2027)</span>
+              {" — "}
+              <a
+                href="https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.5.0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline underline-offset-2"
+              >
+                Download WojakCore 1.21.5.0
+              </a>
+            </p>
           </CardContent>
         </Card>
         

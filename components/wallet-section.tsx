@@ -9,9 +9,9 @@ import { SectionHeading, Panel } from "@/components/ui/panel"
 const wallets = [
   {
     name: "WojakCore",
-    url: "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.4.0",
+    url: "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.5.0",
     description:
-      "Official WojakCoin core wallet and reference implementation (latest release 1.21.4.0). Full node, desktop wallet, and source code on GitHub — Linux (x86_64 and ARM64) and Windows builds. Bridge capable — move WJK across the WJK ↔ wWojakcoin bridge to Base-ETH.",
+      "Official WojakCoin core wallet and reference implementation (latest release 1.21.5.0). Full node, desktop wallet, and source code on GitHub — Linux (x86_64 and ARM64) and Windows builds. Bridge capable — move WJK across the WJK ↔ wWojakcoin bridge to Base-ETH.",
     features: [
       "Official core",
       "Full node",
@@ -153,6 +153,32 @@ export function WalletSection() {
                 <p className="mb-4 font-sans text-sm leading-relaxed text-muted-foreground">
                   {wallet.description}
                 </p>
+                {wallet.name === "WojakCore" && (
+                  <div className="mb-4 space-y-3">
+                    <p className="font-sans text-sm font-semibold leading-relaxed text-foreground">
+                      Mandatory update before block 273,600 (est. Fri, Jan 1, 2027)
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        { label: "Linux x86_64", file: "wojakcore-1.21.5.0-linux-x86_64.zip" },
+                        { label: "Linux ARM64", file: "wojakcore-1.21.5.0-linux-aarch64.zip" },
+                        { label: "Windows x86_64", file: "wojakcore-1.21.5.0-windows-x86_64.zip" },
+                        { label: "SHA256 checksums", file: "SHA256SUMS" },
+                      ].map((download) => (
+                        <a
+                          key={download.file}
+                          href={`https://github.com/WojakCoinProj/wojakcore/releases/download/1.21.5.0/${download.file}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex max-w-full items-center gap-1.5 rounded-sm border border-primary/40 px-3 py-2 font-sans text-sm font-medium text-primary transition-colors hover:bg-primary/10"
+                        >
+                          {download.label}
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {"privacyUrl" in wallet && wallet.privacyUrl && (
                   <p className="mb-4">
                     <a

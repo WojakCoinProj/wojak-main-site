@@ -3,9 +3,9 @@ import { ExternalLink, Download, Settings, Play, RefreshCw, Server, Terminal } f
 import { SectionHeading, Panel } from "@/components/ui/panel"
 
 const RELEASES_URL = "https://github.com/WojakCoinProj/wojakcore/releases/latest"
-const RELEASE_TAG_URL = "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.4.0"
+const RELEASE_TAG_URL = "https://github.com/WojakCoinProj/wojakcore/releases/tag/1.21.5.0"
 const SOURCE_URL = "https://github.com/WojakCoinProj/wojakcore"
-const CORE_VERSION = "1.21.4.0"
+const CORE_VERSION = "1.21.5.0"
 
 const params = [
   { label: "Algorithm", value: "SHA-256 (PoW)" },
@@ -56,24 +56,21 @@ export function RunANodeSection() {
 
         <div className="max-w-4xl mx-auto space-y-6 mb-12">
           <Panel title="Miners & node operators — update required" headerRight={CORE_VERSION} emphasis bodyClassName="space-y-3">
+            <p className="font-sans text-sm font-semibold leading-relaxed text-foreground">Mandatory update before block 273,600 (est. Fri, Jan 1, 2027)</p>
             <p className="font-sans text-sm leading-relaxed text-muted-foreground">
               Upgrade to <span className="font-semibold text-primary">WojakCore {CORE_VERSION}</span>{" "}
-              before mainnet height <span className="font-semibold text-foreground">271,000</span>{" "}
-              (estimated Monday, Dec 28, 2026) to stay on the main chain. This is a mandatory consensus
+              to stay on the main chain. This is a mandatory consensus
               update for mining pools, exchanges, explorers, Electrum servers, and node operators.
             </p>
             <ul className="list-disc space-y-1 pl-5 font-sans text-sm leading-relaxed text-muted-foreground">
               <li>
-                <span className="text-foreground">271,000</span> — ASERT difficulty adjustment (DAA V3) activates, with a 3-hour half-life for steadier ~2-minute blocks
+                <span className="text-foreground">273,600</span> — ASERT difficulty adjustment half-life shortens from 3 hours to 45 minutes, so difficulty recovers faster after large hashrate changes
               </li>
               <li>
-                <span className="text-foreground">20-block</span> maximum reorg protection, enforced after initial sync
+                <span className="text-foreground">Updated seed nodes</span> — this release includes an updated list of mainnet nodes to help new nodes connect
               </li>
               <li>
-                <span className="text-foreground">New checkpoints</span> at 100,000, 180,000, 210,000, 250,000, and 268,000, with updated minimum chainwork
-              </li>
-              <li>
-                <span className="text-foreground">Clock adjustment</span> tightened from 70 minutes to 5 minutes
+                Existing rules remain in effect, including ASERT from <span className="text-foreground">271,000</span>, 20-block maximum reorg protection, checkpoints, and the 5-minute clock adjustment
               </li>
             </ul>
             <a
