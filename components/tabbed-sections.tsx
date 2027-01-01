@@ -8,7 +8,6 @@ import { LogoSection } from "./logo-section"
 import { MiningPoolsSection } from "./mining-pools-section"
 import { OrdinalsSection } from "./ordinals-section"
 import { CommunitySection } from "./community-section"
-import { DevDonationsSection } from "./dev-donations-section"
 import { GovernanceSection } from "./governance-section"
 
 const tabs = [
@@ -20,7 +19,6 @@ const tabs = [
   { id: "pools", label: "Mining Pools", component: MiningPoolsSection },
   { id: "ordinals", label: "Ordinals", component: OrdinalsSection },
   { id: "community", label: "Community", component: CommunitySection },
-  { id: "donations", label: "Dev Donations", component: DevDonationsSection },
 ]
 
 export function TabbedSections() {

@@ -23,7 +23,6 @@ const ROUTES: {
   { path: "/community", changeFrequency: "weekly", priority: 0.8 },
   { path: "/games", changeFrequency: "weekly", priority: 0.8 },
   { path: "/faucets", changeFrequency: "weekly", priority: 0.75 },
-  { path: "/donations", changeFrequency: "monthly", priority: 0.7 },
   { path: "/logo", changeFrequency: "yearly", priority: 0.6 },
 ]
 

@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      { source: "/donations", destination: "/", permanent: false },
+      { source: "/donations/:path*", destination: "/", permanent: false },
+    ]
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

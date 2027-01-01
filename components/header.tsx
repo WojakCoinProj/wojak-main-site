@@ -3,11 +3,10 @@
 import Link from "next/link"
 import { useState } from "react"
 import { usePathname } from "next/navigation"
-import { Heart, Menu, X, ShoppingCart, Search } from "lucide-react"
+import { Menu, X, ShoppingCart, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { BuyNowModal } from "./buy-now-modal"
-import { DonateModal } from "./donate-modal"
 import { ExplorerModal } from "./explorer-modal"
 
 const navigationItems = [
@@ -25,7 +24,6 @@ const navigationItems = [
   { href: "/ordinals", label: "Ordinals" },
   { href: "/community", label: "Community" },
   { href: "/games", label: "Games" },
-  { href: "/donations", label: "Donations" },
   { href: "/faucets", label: "Faucets" },
   { href: "/wojakswap", label: "WojakSwap" },
 ]
@@ -98,7 +96,6 @@ function HeaderSocialLinks({
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [buyNowModalOpen, setBuyNowModalOpen] = useState(false)
-  const [donateModalOpen, setDonateModalOpen] = useState(false)
   const [explorerModalOpen, setExplorerModalOpen] = useState(false)
   const pathname = usePathname()
 
@@ -168,16 +165,6 @@ export function Header() {
             </Button>
 
             <Button
-              variant="default"
-              size="sm"
-              className="gap-2 bg-primary hover:bg-primary/90 hidden sm:flex"
-              onClick={() => setDonateModalOpen(true)}
-            >
-              <Heart className="h-4 w-4" />
-              <span className="hidden md:inline">Donate</span>
-            </Button>
-
-            <Button
               variant="ghost"
               size="sm"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -226,7 +213,6 @@ export function Header() {
       )}
 
       <BuyNowModal open={buyNowModalOpen} onOpenChange={setBuyNowModalOpen} />
-      <DonateModal open={donateModalOpen} onOpenChange={setDonateModalOpen} />
       <ExplorerModal open={explorerModalOpen} onOpenChange={setExplorerModalOpen} />
     </header>
   )
